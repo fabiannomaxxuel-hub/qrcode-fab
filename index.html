@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estúdio QR Code | Gerador Personalizado</title>
+  <!-- Biblioteca de QR Code Estilizado -->
+  <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  <style>
+    :root {
+      --primary: #722F37; /* Marsala */
+      --primary-hover: #582228;
+      --accent: #D4AF37;  /* Dourado */
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1f2937;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+
+    header {
+      max-width: 1200px; margin: 0 auto 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--primary); padding-bottom: 12px;
+    }
+    header h1 { color: var(--primary); font-size: 1.6rem; }
+    header span { font-size: 0.9rem; color: #6b7280; }
+
+    .container {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 420px; gap: 24px;
+    }
+
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card); border-radius: 12px; padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1rem; font-weight: 700; color: var(--primary);
+      margin: 18px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+
+    input[type="text"], input[type="url"], select {
+      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
+      border-radius: 8px; font-size: 0.95rem; outline: none; transition: border 0.2s;
+    }
+    input[type="text"]:focus, input[type="url"]:focus, select:focus { border-color: var(--primary); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+    .color-box {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid #d1d5db; padding: 6px 10px; border-radius: 8px; background: #fff;
+    }
+    input[type="color"] { border: none; width: 32px; height: 32px; cursor: pointer; background: none; }
+
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    /* Preview Sticky */
+    .preview-panel {
+      position: sticky; top: 20px; display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+    }
+
+    .canvas-wrapper {
+      background: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 50% / 20px 20px;
+      padding: 20px; border-radius: 12px; border: 1px solid var(--border);
+      margin: 16px 0; display: flex; justify-content: center; align-items: center;
+      width: 100%; min-height: 360px;
+    }
+
+    #finalCanvas {
+      max-width: 100%; height: auto; border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+
+    .btn-group { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    button {
+      padding: 12px 16px; border: none; border-radius: 8px; font-weight: 600;
+      font-size: 0.95rem; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #1f2937; color: #fff; }
+    .btn-secondary:hover { background: #111827; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: #fdf2f2; }
+
+    /* Histórico Firebase */
+    .history-section { max-width: 1200px; margin: 24px auto 0; }
+    .history-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .history-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .history-card h4 { color: var(--primary); margin-bottom: 4px; font-size: 1rem; }
+    .history-card p { font-size: 0.8rem; color: #6b7280; word-break: break-all; margin-bottom: 12px; }
+    .history-actions { display: flex; gap: 8px; }
+    .history-actions button { padding: 6px 10px; font-size: 0.8rem; flex: 1; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-danger:hover { background: #fecaca; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; font-size: 0.75rem;
+      border-radius: 99px; background: #fef3c7; color: #92400e; margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Estúdio QR Code</h1>
+      <span>Gerador direto, sem anúncios e com salvamento em nuvem</span>
+    </div>
+    <div id="firebaseStatus" style="font-size: 0.85rem; font-weight: 600; color: #059669;">
+      ● Conectado ao Firebase
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- PAINEL DE CONTROLES -->
+    <div class="panel">
+      <div class="section-title">1. Conteúdo e Identificação</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="qrTitle">Nome do Projeto (para salvar)</label>
+          <input type="text" id="qrTitle" placeholder="Ex: Inscrição Evento / Instagram" value="Meu QR Code">
+        </div>
+        <div class="form-group">
+          <label for="qrData">Link (URL) ou Texto do QR Code *</label>
+          <input type="url" id="qrData" placeholder="https://..." value="https://google.com">
+        </div>
+      </div>
+
+      <div class="section-title">2. Cores e Estilo dos Pontos</div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>Cor dos Pontos</label>
+          <div class="color-box">
+            <input type="color" id="dotsColor" value="#722F37">
+            <span id="dotsColorHex">#722F37</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cor dos Cantos (Olhos)</label>
+          <div class="color-box">
+            <input type="color" id="cornersColor" value="#1f2937">
+            <span id="cornersColorHex">#1f2937</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cor de Fundo</label>
+          <div class="color-box">
+            <input type="color" id="bgColor" value="#ffffff">
+            <span id="bgColorHex">#ffffff</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="dotsType">Formato dos Pontos</label>
+          <select id="dotsType">
+            <option value="rounded">Arredondado (Moderno)</option>
+            <option value="dots">Bolinhas</option>
+            <option value="classy">Clássico</option>
+            <option value="classy-rounded">Clássico Arredondado</option>
+            <option value="square">Quadrado Tradicional</option>
+            <option value="extra-rounded">Extra Arredondado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cornersType">Formato dos Cantos</label>
+          <select id="cornersType">
+            <option value="extra-rounded">Extra Arredondado</option>
+            <option value="square">Quadrado</option>
+            <option value="dot">Redondo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">3. Logo Central (Opcional)</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="logoInput">Escolher Imagem (PNG/JPG/SVG)</label>
+          <input type="file" id="logoInput" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label for="logoSize">Tamanho da Logo: <span id="logoSizeVal">35%</span></label>
+          <input type="range" id="logoSize" min="0.15" max="0.45" step="0.05" value="0.35">
+        </div>
+      </div>
+      <button type="button" id="clearLogoBtn" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; margin-bottom: 10px; display: none;">
+        Remover Logo
+      </button>
+
+      <div class="section-title">4. Legenda Inferior (Texto abaixo do QR)</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bottomText">Texto embaixo (deixe vazio se não quiser)</label>
+          <input type="text" id="bottomText" placeholder="Ex: APONTE A CÂMERA AQUI" value="APONTE A CÂMERA">
+        </div>
+        <div class="form-group">
+          <label>Cor do Texto Inferior</label>
+          <div class="color-box">
+            <input type="color" id="textColor" value="#722F37">
+            <span id="textColorHex">#722F37</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL DE PREVIEW E DOWNLOAD -->
+    <div class="panel preview-panel">
+      <h3 style="color: var(--primary);">Pré-visualização em Alta Resolução</h3>
+      <div class="canvas-wrapper">
+        <canvas id="finalCanvas"></canvas>
+      </div>
+
+      <div class="btn-group">
+        <button id="downloadPngBtn" class="btn-primary">⬇ Baixar PNG (Alta Resolução)</button>
+        <button id="saveFirebaseBtn" class="btn-secondary">☁ Salvar Configuração no Histórico</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTÓRICO SALVO NO FIREBASE -->
+  <div class="history-section panel">
+    <div class="section-title" style="margin-top: 0;">QR Codes Salvos na Nuvem (Firebase)</div>
+    <p style="font-size: 0.85rem; color: #6b7280;">Clique em "Carregar" para editar ou baixar novamente qualquer configuração salva.</p>
+    <div id="historyList" class="history-grid">
+      <p style="color: #9ca3af; font-size: 0.9rem;">Carregando histórico...</p>
+    </div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL + FIREBASE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE:
+    // =========================================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyDOtUMZOmdzcVdzTdbDjtGPcG-GJy9yX_8",
+  authDomain: "qr-code-fab.firebaseapp.com",
+  projectId: "qr-code-fab",
+  storageBucket: "qr-code-fab.firebasestorage.app",
+  messagingSenderId: "306638169246",
+  appId: "1:306638169246:web:72c10818e6f62f91e7478f",
+  measurementId: "G-D91BQ5ZE6B"
+};
+
+    // Inicializa Firebase
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) {
+      document.getElementById('firebaseStatus').textContent = "⚠ Configure as chaves do Firebase no código";
+      document.getElementById('firebaseStatus').style.color = "#d97706";
+    }
+
+    // Estado da aplicação
+    let uploadedLogoDataUrl = "";
+    const QR_RESOLUTION = 1000; // Alta definição para impressão
+
+    // Instância base do QRCodeStyling
+    const qrCode = new QRCodeStyling({
+      width: QR_RESOLUTION,
+      height: QR_RESOLUTION,
+      type: "canvas",
+      data: "https://google.com",
+      image: "",
+      margin: 40,
+      qrOptions: { errorCorrectionLevel: "H" }, // Nível H permite logo no meio sem quebrar leitura
+      dotsOptions: { color: "#722F37", type: "rounded" },
+      backgroundOptions: { color: "#ffffff" },
+      cornersSquareOptions: { color: "#1f2937", type: "extra-rounded" },
+      imageOptions: { crossOrigin: "anonymous", margin: 15, imageSize: 0.35 }
+    });
+
+    // Elementos DOM
+    const inputs = {
+      title: document.getElementById('qrTitle'),
+      data: document.getElementById('qrData'),
+      dotsColor: document.getElementById('dotsColor'),
+      cornersColor: document.getElementById('cornersColor'),
+      bgColor: document.getElementById('bgColor'),
+      dotsType: document.getElementById('dotsType'),
+      cornersType: document.getElementById('cornersType'),
+      logoInput: document.getElementById('logoInput'),
+      logoSize: document.getElementById('logoSize'),
+      bottomText: document.getElementById('bottomText'),
+      textColor: document.getElementById('textColor')
+    };
+
+    const finalCanvas = document.getElementById('finalCanvas');
+    const ctx = finalCanvas.getContext('2d');
+
+    // Atualiza o QR Code e desenha o card final (QR + Texto inferior)
+    async function renderQRCode() {
+      const dataVal = inputs.data.value.trim() || "https://example.com";
+      const dotsCol = inputs.dotsColor.value;
+      const cornersCol = inputs.cornersColor.value;
+      const bgCol = inputs.bgColor.value;
+      const dotsTp = inputs.dotsType.value;
+      const cornersTp = inputs.cornersType.value;
+      const logoSz = parseFloat(inputs.logoSize.value);
+      const bText = inputs.bottomText.value.trim();
+      const txtCol = inputs.textColor.value;
+
+      // Atualiza labels hex
+      document.getElementById('dotsColorHex').textContent = dotsCol;
+      document.getElementById('cornersColorHex').textContent = cornersCol;
+      document.getElementById('bgColorHex').textContent = bgCol;
+      document.getElementById('textColorHex').textContent = txtCol;
+      document.getElementById('logoSizeVal').textContent = Math.round(logoSz * 100) + "%";
+
+      qrCode.update({
+        data: dataVal,
+        image: uploadedLogoDataUrl,
+        dotsOptions: { color: dotsCol, type: dotsTp },
+        cornersSquareOptions: { color: cornersCol, type: cornersTp },
+        backgroundOptions: { color: bgCol },
+        imageOptions: { imageSize: logoSz, margin: 15 }
+      });
+
+      // Obtém o blob/imagem gerada pela biblioteca para compor com o texto inferior
+      const rawData = await qrCode.getRawData("png");
+      const img = new Image();
+      img.onload = () => {
+        const extraHeight = bText ? 130 : 0;
+        finalCanvas.width = QR_RESOLUTION;
+        finalCanvas.height = QR_RESOLUTION + extraHeight;
+
+        // Fundo completo do card
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+
+        // Desenha o QR Code
+        ctx.drawImage(img, 0, 0, QR_RESOLUTION, QR_RESOLUTION);
+
+        // Desenha o texto inferior se houver
+        if (bText) {
+          ctx.fillStyle = txtCol;
+          ctx.font = "bold 54px 'Segoe UI', Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(bText, QR_RESOLUTION / 2, QR_RESOLUTION + 45, QR_RESOLUTION - 80);
+        }
+      };
+      img.src = URL.createObjectURL(rawData);
+    }
+
+    // Listeners de atualização em tempo real
+    Object.values(inputs).forEach(el => {
+      if (el.type !== 'file') {
+        el.addEventListener('input', renderQRCode);
+      }
+    });
+
+    // Upload da Logo
+    inputs.logoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        uploadedLogoDataUrl = event.target.result;
+        document.getElementById('clearLogoBtn').style.display = 'inline-block';
+        renderQRCode();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Remover Logo
+    document.getElementById('clearLogoBtn').addEventListener('click', () => {
+      uploadedLogoDataUrl = "";
+      inputs.logoInput.value = "";
+      document.getElementById('clearLogoBtn').style.display = 'none';
+      renderQRCode();
+    });
+
+    // Download PNG
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      const fileName = (inputs.title.value.trim() || 'qrcode').toLowerCase().replace(/\s+/g, '-');
+      link.download = `${fileName}.png`;
+      link.href = finalCanvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // =========================================================================
+    // FUNÇÕES DO FIREBASE (SALVAR, LISTAR, CARREGAR E EXCLUIR)
+    // =========================================================================
+    document.getElementById('saveFirebaseBtn').addEventListener('click', async () => {
+      if (!db || firebaseConfig.apiKey === "SUA_API_KEY") {
+        alert("Configure suas chaves do Firebase no código antes de salvar!");
+        return;
+      }
+
+      const btn = document.getElementById('saveFirebaseBtn');
+      btn.textContent = "Salvando...";
+      btn.disabled = true;
+
+      try {
+        await addDoc(collection(db, "qrcodes"), {
+          title: inputs.title.value.trim() || "Sem título",
+          data: inputs.data.value.trim(),
+          dotsColor: inputs.dotsColor.value,
+          cornersColor: inputs.cornersColor.value,
+          bgColor: inputs.bgColor.value,
+          dotsType: inputs.dotsType.value,
+          cornersType: inputs.cornersType.value,
+          bottomText: inputs.bottomText.value.trim(),
+          textColor: inputs.textColor.value,
+          createdAt: serverTimestamp()
+        });
+        await loadHistory();
+        alert("QR Code salvo no Firebase com sucesso!");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar no Firebase: " + err.message);
+      } finally {
+        btn.textContent = "☁ Salvar Configuração no Histórico";
+        btn.disabled = false;
+      }
+    });
+
+    async function loadHistory() {
+      const listEl = document.getElementById('historyList');
+      if (!db || firebaseConfig.apiKey === "SUA_API_KEY") {
+        listEl.innerHTML = "<p style='color:#6b7280; font-size:0.85rem;'>Insira sua firebaseConfig no código para ativar o histórico na nuvem.</p>";
+        return;
+      }
+
+      try {
+        const q = query(collection(db, "qrcodes"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          listEl.innerHTML = "<p style='color:#6b7280; font-size:0.85rem;'>Nenhum QR Code salvo ainda.</p>";
+          return;
+        }
+
+        listEl.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const item = docSnap.data();
+          const card = document.createElement('div');
+          card.className = 'history-card';
+          card.innerHTML = `
+            <div>
+              <span class="badge" style="background:${item.dotsColor}22; color:${item.dotsColor};">● ${item.dotsType}</span>
+              <h4>${item.title}</h4>
+              <p>${item.data}</p>
+            </div>
+            <div class="history-actions">
+              <button class="btn-primary load-btn">Carregar</button>
+              <button class="btn-danger del-btn">Excluir</button>
+            </div>
+          `;
+
+          // Carregar configuração no editor
+          card.querySelector('.load-btn').addEventListener('click', () => {
+            inputs.title.value = item.title || "";
+            inputs.data.value = item.data || "";
+            inputs.dotsColor.value = item.dotsColor || "#000000";
+            inputs.cornersColor.value = item.cornersColor || "#000000";
+            inputs.bgColor.value = item.bgColor || "#ffffff";
+            inputs.dotsType.value = item.dotsType || "rounded";
+            inputs.cornersType.value = item.cornersType || "extra-rounded";
+            inputs.bottomText.value = item.bottomText || "";
+            inputs.textColor.value = item.textColor || "#000000";
+            renderQRCode();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+          // Excluir registro
+          card.querySelector('.del-btn').addEventListener('click', async () => {
+            if (confirm(`Excluir "${item.title}"?`)) {
+              await deleteDoc(doc(db, "qrcodes", docSnap.id));
+              loadHistory();
+            }
+          });
+
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        listEl.innerHTML = `<p style="color:#b91c1c; font-size:0.85rem;">Erro ao carregar histórico: ${err.message}</p>`;
+      }
+    }
+
+    // Inicializa tela
+    renderQRCode();
+    loadHistory();
+  </script>
+</body>
+</html>
