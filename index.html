@@ -21,7 +21,7 @@
     body { background: var(--bg); color: var(--text); padding: 20px; }
 
     header {
-      max-width: 1320px; margin: 0 auto 20px;
+      max-width: 1340px; margin: 0 auto 20px;
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 2px solid var(--primary); padding-bottom: 12px;
     }
@@ -29,7 +29,7 @@
     .pro-tag { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; letter-spacing: 1px; }
 
     .container {
-      max-width: 1320px; margin: 0 auto;
+      max-width: 1340px; margin: 0 auto;
       display: grid; grid-template-columns: 1fr 440px; gap: 24px;
     }
     @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
@@ -39,7 +39,6 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid var(--border);
     }
 
-    /* Abas de Navegação do Editor */
     .tabs {
       display: flex; gap: 6px; border-bottom: 2px solid var(--border);
       margin-bottom: 20px; overflow-x: auto; padding-bottom: 6px;
@@ -62,8 +61,8 @@
     }
     .section-title:first-child { margin-top: 0; }
 
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
 
     input[type="text"], input[type="url"], select {
       width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
@@ -72,9 +71,8 @@
     input[type="text"]:focus, input[type="url"]:focus, select:focus { border-color: var(--primary); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 
-    /* Seletor Visual de Miniaturas */
     .visual-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;
     }
@@ -87,26 +85,33 @@
     .visual-option.selected {
       border-color: var(--primary); background: var(--primary-light); color: var(--primary);
     }
-    .visual-option svg { width: 34px; height: 34px; fill: currentColor; }
+    .visual-option svg { width: 32px; height: 32px; fill: currentColor; }
     .visual-option span { font-size: 0.68rem; font-weight: 600; text-align: center; line-height: 1.1; }
 
-    /* Controles de Cor e Checkbox */
+    .color-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .color-card-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .color-card-header strong { font-size: 0.88rem; color: var(--primary); }
+
     .color-box {
       display: flex; align-items: center; gap: 8px;
       border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 8px; background: #fff;
     }
-    input[type="color"] { border: none; width: 28px; height: 28px; cursor: pointer; background: none; }
-    .hex-label { font-size: 0.8rem; font-family: monospace; color: var(--muted); }
+    input[type="color"] { border: none; width: 26px; height: 26px; cursor: pointer; background: none; }
+    .hex-label { font-size: 0.78rem; font-family: monospace; color: var(--muted); }
 
     .checkbox-row {
-      display: flex; align-items: center; gap: 8px; cursor: pointer;
-      font-size: 0.85rem; font-weight: 600; color: #334155; margin: 8px 0;
+      display: flex; align-items: center; gap: 6px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 600; color: #334155;
     }
-    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .checkbox-row input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
 
     input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
-    /* Preview Sticky */
     .preview-panel {
       position: sticky; top: 20px; display: flex; flex-direction: column; align-items: center;
     }
@@ -140,8 +145,7 @@
     .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
     .btn-outline:hover { background: var(--primary-light); }
 
-    /* Histórico Firebase */
-    .history-section { max-width: 1320px; margin: 24px auto 0; }
+    .history-section { max-width: 1340px; margin: 24px auto 0; }
     .history-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px; margin-top: 14px;
@@ -162,7 +166,7 @@
   <header>
     <div>
       <h1>Estúdio QR Code <span class="pro-tag">PRO</span></h1>
-      <span style="font-size: 0.82rem; color: var(--muted);">Personalização completa, degradês, molduras e exportação em alta resolução</span>
+      <span style="font-size: 0.82rem; color: var(--muted);">Padrões customizados (Estrela, Coração), degradês independentes e molduras</span>
     </div>
     <div id="firebaseStatus" style="font-size: 0.82rem; font-weight: 600; color: #059669;">
       ● Conectado ao Firebase
@@ -170,16 +174,14 @@
   </header>
 
   <div class="container">
-    <!-- PAINEL DE EDIÇÃO COM ABAS -->
     <div class="panel">
       <div class="tabs">
         <button class="tab-btn active" data-tab="tab-formas">1. Formas e Olhos</button>
-        <button class="tab-btn" data-tab="tab-cores">2. Cores e Degradê</button>
+        <button class="tab-btn" data-tab="tab-cores">2. Cores e Degradês</button>
         <button class="tab-btn" data-tab="tab-logo">3. Logo Central</button>
         <button class="tab-btn" data-tab="tab-moldura">4. Texto e Molduras</button>
       </div>
 
-      <!-- DADOS FIXOS NO TOPO -->
       <div class="grid-2" style="margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border);">
         <div class="form-group" style="margin:0;">
           <label for="qrTitle">Nome do Projeto</label>
@@ -207,13 +209,29 @@
             <svg viewBox="0 0 36 36"><rect x="4" y="4" width="12" height="12"/><rect x="20" y="4" width="12" height="12"/><rect x="4" y="20" width="12" height="12"/><rect x="20" y="20" width="12" height="12"/></svg>
             <span>Quadrado</span>
           </div>
+          <div class="visual-option" data-val="star">
+            <svg viewBox="0 0 36 36"><polygon points="18,3 22.5,12.5 33,14 25.5,21.5 27.3,32 18,27 8.7,32 10.5,21.5 3,14 13.5,12.5"/></svg>
+            <span>Estrela</span>
+          </div>
+          <div class="visual-option" data-val="heart">
+            <svg viewBox="0 0 36 36"><path d="M18 31.5l-2.2-2C8 22.4 3 17.8 3 12.2 3 7.6 6.6 4 11.2 4c2.6 0 5.1 1.2 6.8 3.1C19.7 5.2 22.2 4 24.8 4 29.4 4 33 7.6 33 12.2c0 5.6-5 10.2-12.8 17.3l-2.2 2z"/></svg>
+            <span>Coração</span>
+          </div>
+          <div class="visual-option" data-val="diamond">
+            <svg viewBox="0 0 36 36"><polygon points="18,3 33,18 18,33 3,18"/></svg>
+            <span>Losango</span>
+          </div>
+          <div class="visual-option" data-val="hexagon">
+            <svg viewBox="0 0 36 36"><polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"/></svg>
+            <span>Hexágono</span>
+          </div>
+          <div class="visual-option" data-val="cross">
+            <svg viewBox="0 0 36 36"><path d="M13 4h10v9h9v10h-9v9H13v-9H4V13h9V4z"/></svg>
+            <span>Cruz</span>
+          </div>
           <div class="visual-option" data-val="extra-rounded">
             <svg viewBox="0 0 36 36"><rect x="4" y="4" width="12" height="28" rx="6"/><rect x="20" y="4" width="12" height="12" rx="6"/><rect x="20" y="20" width="12" height="12" rx="6"/></svg>
             <span>Fluido</span>
-          </div>
-          <div class="visual-option" data-val="classy">
-            <svg viewBox="0 0 36 36"><path d="M4 4h12v12H8a4 4 0 0 1-4-4V4zm16 0h8a4 4 0 0 1 4 4v8H20V4zM4 20h12v12H4V20zm16 0h12v8a4 4 0 0 1-4 4h-8V20z"/></svg>
-            <span>Clássico</span>
           </div>
           <div class="visual-option" data-val="classy-rounded">
             <svg viewBox="0 0 36 36"><path d="M4 8a4 4 0 0 1 4-4h8v12H8a4 4 0 0 1-4-4V8zm16-4h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-8V4zM4 20h12v12H8a4 4 0 0 1-4-4v-8zm16 0h12v8a4 4 0 0 1-4 4h-8V20z"/></svg>
@@ -240,76 +258,122 @@
         <div class="section-title">Miolo Interno dos Olhos (Centro dos Cantos)</div>
         <div class="visual-grid" id="cornersDotGrid">
           <div class="visual-option selected" data-val="dot">
-            <svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35"/><circle cx="18" cy="18" r="8"/></svg>
+            <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="9"/></svg>
             <span>Bolinha</span>
           </div>
           <div class="visual-option" data-val="square">
-            <svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35"/><rect x="10" y="10" width="16" height="16"/></svg>
+            <svg viewBox="0 0 36 36"><rect x="9" y="9" width="18" height="18"/></svg>
             <span>Quadrado</span>
+          </div>
+          <div class="visual-option" data-val="star">
+            <svg viewBox="0 0 36 36"><polygon points="18,4 22,13 32,14.5 25,21.5 26.5,31 18,26.5 9.5,31 11,21.5 4,14.5 14,13"/></svg>
+            <span>Estrela</span>
+          </div>
+          <div class="visual-option" data-val="heart">
+            <svg viewBox="0 0 36 36"><path d="M18 30l-2-1.8C9 22 4.5 18 4.5 13 4.5 9 7.6 6 11.5 6c2.2 0 4.4 1 5.8 2.7C18.7 7 20.9 6 23.1 6 27 6 30.1 9 30.1 13c0 5-4.5 9-11.5 15.2L18 30z"/></svg>
+            <span>Coração</span>
+          </div>
+          <div class="visual-option" data-val="diamond">
+            <svg viewBox="0 0 36 36"><polygon points="18,5 31,18 18,31 5,18"/></svg>
+            <span>Losango</span>
           </div>
         </div>
       </div>
 
-      <!-- ABA 2: CORES E DEGRADÊ -->
+      <!-- ABA 2: CORES E DEGRADÊS INDEPENDENTES -->
       <div id="tab-cores" class="tab-content">
-        <div class="section-title">Fundo do QR Code</div>
-        <div class="grid-2" style="align-items: center;">
-          <div class="form-group" style="margin:0;">
-            <label>Cor do Fundo</label>
-            <div class="color-box">
-              <input type="color" id="bgColor" value="#ffffff">
-              <span class="hex-label" id="bgColorHex">#ffffff</span>
+        
+        <!-- 1. FUNDO -->
+        <div class="color-card">
+          <div class="color-card-header">
+            <strong>1. Fundo do QR Code</strong>
+            <div style="display:flex; gap:12px;">
+              <label class="checkbox-row"><input type="checkbox" id="bgGrad"> Degradê</label>
+              <label class="checkbox-row"><input type="checkbox" id="transparentBg"> Transparente</label>
             </div>
           </div>
-          <label class="checkbox-row" style="margin-top: 18px;">
-            <input type="checkbox" id="transparentBg">
-            Baixar Sem Fundo (Transparente)
-          </label>
-        </div>
-
-        <div class="section-title">Cores dos Pontos (Corpo)</div>
-        <label class="checkbox-row">
-          <input type="checkbox" id="useDotsGradient" checked>
-          Ativar Degradê nos Pontos
-        </label>
-        <div class="grid-3">
-          <div class="form-group">
-            <label>Cor Inicial</label>
-            <div class="color-box">
-              <input type="color" id="dotsColor1" value="#722F37">
-              <span class="hex-label" id="dotsColor1Hex">#722F37</span>
+          <div class="grid-3" id="bgControlsBox">
+            <div class="form-group" style="margin:0;">
+              <label>Cor Inicial</label>
+              <div class="color-box"><input type="color" id="bgColor1" value="#ffffff"><span class="hex-label" id="bgColor1Hex">#ffffff</span></div>
             </div>
-          </div>
-          <div class="form-group" id="dotsColor2Group">
-            <label>Cor Final</label>
-            <div class="color-box">
-              <input type="color" id="dotsColor2" value="#b8860b">
-              <span class="hex-label" id="dotsColor2Hex">#b8860b</span>
+            <div class="form-group grad-opt" data-target="bg" style="margin:0; opacity:0.4;">
+              <label>Cor Final</label>
+              <div class="color-box"><input type="color" id="bgColor2" value="#f3e8ff"><span class="hex-label" id="bgColor2Hex">#f3e8ff</span></div>
             </div>
-          </div>
-          <div class="form-group" id="dotsAngleGroup">
-            <label>Direção (<span id="dotsAngleVal">45°</span>)</label>
-            <input type="range" id="dotsAngle" min="0" max="360" step="15" value="45">
+            <div class="form-group grad-opt" data-target="bg" style="margin:0; opacity:0.4;">
+              <label>Direção (<span id="bgAngleVal">45°</span>)</label>
+              <input type="range" id="bgAngle" min="0" max="360" step="15" value="45">
+            </div>
           </div>
         </div>
 
-        <div class="section-title">Cores Individuais dos Olhos (Cantos)</div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Cor da Borda Externa do Olho</label>
-            <div class="color-box">
-              <input type="color" id="eyeBorderColor" value="#722F37">
-              <span class="hex-label" id="eyeBorderColorHex">#722F37</span>
-            </div>
+        <!-- 2. PONTOS (CORPO) -->
+        <div class="color-card">
+          <div class="color-card-header">
+            <strong>2. Pontos (Corpo do QR Code)</strong>
+            <label class="checkbox-row"><input type="checkbox" id="dotsGrad" checked> Ativar Degradê</label>
           </div>
-          <div class="form-group">
-            <label>Cor do Miolo Interno do Olho</label>
-            <div class="color-box">
-              <input type="color" id="eyeCenterColor" value="#1e293b">
-              <span class="hex-label" id="eyeCenterColorHex">#1e293b</span>
+          <div class="grid-3">
+            <div class="form-group" style="margin:0;">
+              <label>Cor Inicial</label>
+              <div class="color-box"><input type="color" id="dotsColor1" value="#722F37"><span class="hex-label" id="dotsColor1Hex">#722F37</span></div>
+            </div>
+            <div class="form-group grad-opt" data-target="dots" style="margin:0;">
+              <label>Cor Final</label>
+              <div class="color-box"><input type="color" id="dotsColor2" value="#b8860b"><span class="hex-label" id="dotsColor2Hex">#b8860b</span></div>
+            </div>
+            <div class="form-group grad-opt" data-target="dots" style="margin:0;">
+              <label>Direção (<span id="dotsAngleVal">45°</span>)</label>
+              <input type="range" id="dotsAngle" min="0" max="360" step="15" value="45">
             </div>
           </div>
         </div>
+
+        <!-- 3. BORDA EXTERNA DO OLHO -->
+        <div class="color-card">
+          <div class="color-card-header">
+            <strong>3. Borda Externa dos Olhos</strong>
+            <label class="checkbox-row"><input type="checkbox" id="eyeBorderGrad"> Ativar Degradê</label>
+          </div>
+          <div class="grid-3">
+            <div class="form-group" style="margin:0;">
+              <label>Cor Inicial</label>
+              <div class="color-box"><input type="color" id="eyeBorderColor1" value="#722F37"><span class="hex-label" id="eyeBorderColor1Hex">#722F37</span></div>
+            </div>
+            <div class="form-group grad-opt" data-target="eyeBorder" style="margin:0; opacity:0.4;">
+              <label>Cor Final</label>
+              <div class="color-box"><input type="color" id="eyeBorderColor2" value="#d97706"><span class="hex-label" id="eyeBorderColor2Hex">#d97706</span></div>
+            </div>
+            <div class="form-group grad-opt" data-target="eyeBorder" style="margin:0; opacity:0.4;">
+              <label>Direção (<span id="eyeBorderAngleVal">45°</span>)</label>
+              <input type="range" id="eyeBorderAngle" min="0" max="360" step="15" value="45">
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. MIOLO INTERNO DO OLHO -->
+        <div class="color-card" style="margin-bottom: 0;">
+          <div class="color-card-header">
+            <strong>4. Miolo Interno dos Olhos</strong>
+            <label class="checkbox-row"><input type="checkbox" id="eyeCenterGrad"> Ativar Degradê</label>
+          </div>
+          <div class="grid-3">
+            <div class="form-group" style="margin:0;">
+              <label>Cor Inicial</label>
+              <div class="color-box"><input type="color" id="eyeCenterColor1" value="#1e293b"><span class="hex-label" id="eyeCenterColor1Hex">#1e293b</span></div>
+            </div>
+            <div class="form-group grad-opt" data-target="eyeCenter" style="margin:0; opacity:0.4;">
+              <label>Cor Final</label>
+              <div class="color-box"><input type="color" id="eyeCenterColor2" value="#722F37"><span class="hex-label" id="eyeCenterColor2Hex">#722F37</span></div>
+            </div>
+            <div class="form-group grad-opt" data-target="eyeCenter" style="margin:0; opacity:0.4;">
+              <label>Direção (<span id="eyeCenterAngleVal">45°</span>)</label>
+              <input type="range" id="eyeCenterAngle" min="0" max="360" step="15" value="45">
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- ABA 3: LOGO CENTRAL -->
@@ -331,12 +395,12 @@
         </button>
 
         <div class="section-title">Tratamento e Moldura da Logo</div>
-        <label class="checkbox-row">
+        <label class="checkbox-row" style="margin-bottom: 12px;">
           <input type="checkbox" id="removeLogoWhite">
           Remover fundo branco da logo automaticamente (deixar transparente)
         </label>
 
-        <div class="grid-3" style="margin-top: 12px;">
+        <div class="grid-3">
           <div class="form-group">
             <label for="logoFrameShape">Moldura na Logo</label>
             <select id="logoFrameShape">
@@ -348,17 +412,11 @@
           </div>
           <div class="form-group">
             <label>Fundo da Moldura</label>
-            <div class="color-box">
-              <input type="color" id="logoFrameBg" value="#ffffff">
-              <span class="hex-label" id="logoFrameBgHex">#ffffff</span>
-            </div>
+            <div class="color-box"><input type="color" id="logoFrameBg" value="#ffffff"><span class="hex-label" id="logoFrameBgHex">#ffffff</span></div>
           </div>
           <div class="form-group">
             <label>Borda da Moldura</label>
-            <div class="color-box">
-              <input type="color" id="logoFrameBorder" value="#722F37">
-              <span class="hex-label" id="logoFrameBorderHex">#722F37</span>
-            </div>
+            <div class="color-box"><input type="color" id="logoFrameBorder" value="#722F37"><span class="hex-label" id="logoFrameBorderHex">#722F37</span></div>
           </div>
         </div>
       </div>
@@ -384,10 +442,7 @@
         <div class="grid-2">
           <div class="form-group">
             <label>Cor do Texto</label>
-            <div class="color-box">
-              <input type="color" id="textColor" value="#722F37">
-              <span class="hex-label" id="textColorHex">#722F37</span>
-            </div>
+            <div class="color-box"><input type="color" id="textColor" value="#722F37"><span class="hex-label" id="textColorHex">#722F37</span></div>
           </div>
           <div class="form-group">
             <label>Tamanho da Fonte: <span id="fontSizeVal">52px</span></label>
@@ -409,10 +464,7 @@
           </div>
           <div class="form-group">
             <label>Cor da Moldura</label>
-            <div class="color-box">
-              <input type="color" id="frameColor" value="#722F37">
-              <span class="hex-label" id="frameColorHex">#722F37</span>
-            </div>
+            <div class="color-box"><input type="color" id="frameColor" value="#722F37"><span class="hex-label" id="frameColorHex">#722F37</span></div>
           </div>
         </div>
 
@@ -472,29 +524,19 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================================================
-    // COLE AQUI AS SUAS CREDENCIAIS DO FIREBASE:
-    // =========================================================================
     const firebaseConfig = {
-  apiKey: "AIzaSyDOtUMZOmdzcVdzTdbDjtGPcG-GJy9yX_8",
-  authDomain: "qr-code-fab.firebaseapp.com",
-  projectId: "qr-code-fab",
-  storageBucket: "qr-code-fab.firebasestorage.app",
-  messagingSenderId: "306638169246",
-  appId: "1:306638169246:web:72c10818e6f62f91e7478f",
-  measurementId: "G-D91BQ5ZE6B"
-};
+      apiKey: "AIzaSyDOtUMZOmdzcVdzTdbDjtGPcG-GJy9yX_8",
+      authDomain: "qr-code-fab.firebaseapp.com",
+      projectId: "qr-code-fab",
+      storageBucket: "qr-code-fab.firebasestorage.app",
+      messagingSenderId: "306638169246",
+      appId: "1:306638169246:web:72c10818e6f62f91e7478f",
+      measurementId: "G-D91BQ5ZE6B"
+    };
 
-    let db = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    } catch (e) {
-      document.getElementById('firebaseStatus').textContent = "⚠ Configure o firebaseConfig";
-      document.getElementById('firebaseStatus').style.color = "#d97706";
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    // Estado do Editor
     const state = {
       dotsType: "rounded",
       cornersSquareType: "extra-rounded",
@@ -504,16 +546,101 @@
       bgCustomImage: null
     };
 
+    const CUSTOM_SHAPES = ['star', 'heart', 'diamond', 'hexagon', 'cross'];
     const QR_SIZE = 1000;
+    const QR_MARGIN = 30;
+
     const qrCode = new QRCodeStyling({
       width: QR_SIZE,
       height: QR_SIZE,
       type: "canvas",
       data: "https://script.google.com",
-      margin: 30,
+      margin: QR_MARGIN,
       qrOptions: { errorCorrectionLevel: "H" },
       imageOptions: { crossOrigin: "anonymous", margin: 12, imageSize: 0.35 }
     });
+
+    // Helper: cria objeto de cor ou degradê para a biblioteca QRCodeStyling
+    function buildColorOption(useGrad, col1, col2, angleDeg) {
+      if (useGrad) {
+        return {
+          color: null,
+          gradient: {
+            type: "linear",
+            rotation: (parseInt(angleDeg) * Math.PI) / 180,
+            colorStops: [
+              { offset: 0, color: col1 },
+              { offset: 1, color: col2 }
+            ]
+          }
+        };
+      }
+      return { color: col1, gradient: null };
+    }
+
+    // Helper: cria LinearGradient nativo do Canvas 2D a partir de ângulo em graus
+    function createCanvasGradient(ctx, width, height, col1, col2, angleDeg) {
+      const rad = (parseInt(angleDeg) * Math.PI) / 180;
+      const cx = width / 2;
+      const cy = height / 2;
+      const r = Math.sqrt(width * width + height * height) / 2;
+      const x1 = cx - Math.cos(rad) * r;
+      const y1 = cy - Math.sin(rad) * r;
+      const x2 = cx + Math.cos(rad) * r;
+      const y2 = cy + Math.sin(rad) * r;
+      const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+      grad.addColorStop(0, col1);
+      grad.addColorStop(1, col2);
+      return grad;
+    }
+
+    // Desenha formas customizadas (Estrela, Coração, Losango, Hexágono, Cruz)
+    function drawCustomShape(ctx, shape, cx, cy, size) {
+      const r = size / 2;
+      ctx.beginPath();
+      if (shape === 'star') {
+        const spikes = 5;
+        const innerR = r * 0.45;
+        for (let i = 0; i < spikes * 2; i++) {
+          const rad = (i * Math.PI) / spikes - Math.PI / 2;
+          const currR = i % 2 === 0 ? r * 1.08 : innerR;
+          const x = cx + Math.cos(rad) * currR;
+          const y = cy + Math.sin(rad) * currR;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      } else if (shape === 'heart') {
+        const topY = cy - r * 0.45;
+        ctx.moveTo(cx, cy + r * 0.9);
+        ctx.bezierCurveTo(cx - r * 1.3, cy + r * 0.1, cx - r * 0.8, topY - r * 0.6, cx, topY + r * 0.15);
+        ctx.bezierCurveTo(cx + r * 0.8, topY - r * 0.6, cx + r * 1.3, cy + r * 0.1, cx, cy + r * 0.9);
+        ctx.closePath();
+      } else if (shape === 'diamond') {
+        ctx.moveTo(cx, cy - r);
+        ctx.lineTo(cx + r, cy);
+        ctx.lineTo(cx, cy + r);
+        ctx.lineTo(cx - r, cy);
+        ctx.closePath();
+      } else if (shape === 'hexagon') {
+        for (let i = 0; i < 6; i++) {
+          const rad = (i * Math.PI) / 3 - Math.PI / 6;
+          const x = cx + Math.cos(rad) * r;
+          const y = cy + Math.sin(rad) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      } else if (shape === 'cross') {
+        const t = r * 0.36;
+        ctx.moveTo(cx - t, cy - r); ctx.lineTo(cx + t, cy - r);
+        ctx.lineTo(cx + t, cy - t); ctx.lineTo(cx + r, cy - t);
+        ctx.lineTo(cx + r, cy + t); ctx.lineTo(cx + t, cy + t);
+        ctx.lineTo(cx + t, cy + r); ctx.lineTo(cx - t, cy + r);
+        ctx.lineTo(cx - t, cy + t); ctx.lineTo(cx - r, cy + t);
+        ctx.lineTo(cx - r, cy - t); ctx.lineTo(cx - t, cy - t);
+        ctx.closePath();
+      }
+      ctx.fill();
+    }
 
     // Controle de Abas
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -525,7 +652,7 @@
       });
     });
 
-    // Controle dos Seletores Visuais (Miniaturas)
+    // Controle dos Seletores Visuais
     function bindVisualGrid(gridId, stateKey) {
       const grid = document.getElementById(gridId);
       grid.querySelectorAll('.visual-option').forEach(opt => {
@@ -541,7 +668,7 @@
     bindVisualGrid('cornersSquareGrid', 'cornersSquareType');
     bindVisualGrid('cornersDotGrid', 'cornersDotType');
 
-    // Processamento da Logo (Remover fundo branco + Aplicar moldura na logo)
+    // Processamento da Logo
     function processLogo() {
       return new Promise((resolve) => {
         if (!state.rawLogoDataUrl) {
@@ -549,13 +676,11 @@
           resolve("");
           return;
         }
-
         const img = new Image();
         img.onload = () => {
           const size = 400;
           const c = document.createElement('canvas');
-          c.width = size;
-          c.height = size;
+          c.width = size; c.height = size;
           const ctx = c.getContext('2d');
 
           const shape = document.getElementById('logoFrameShape').value;
@@ -563,17 +688,12 @@
           const frameBorder = document.getElementById('logoFrameBorder').value;
           const removeWhite = document.getElementById('removeLogoWhite').checked;
 
-          // Desenha moldura da logo se ativada
           if (shape !== 'none') {
             ctx.save();
             ctx.beginPath();
-            if (shape === 'circle') {
-              ctx.arc(size/2, size/2, size/2 - 12, 0, Math.PI * 2);
-            } else if (shape === 'rounded') {
-              ctx.roundRect(12, 12, size - 24, size - 24, 65);
-            } else {
-              ctx.rect(12, 12, size - 24, size - 24);
-            }
+            if (shape === 'circle') ctx.arc(size/2, size/2, size/2 - 12, 0, Math.PI * 2);
+            else if (shape === 'rounded') ctx.roundRect(12, 12, size - 24, size - 24, 65);
+            else ctx.rect(12, 12, size - 24, size - 24);
             ctx.fillStyle = frameBg;
             ctx.fill();
             ctx.lineWidth = 18;
@@ -582,7 +702,6 @@
             ctx.clip();
           }
 
-          // Desenha a logo centralizada mantendo proporção
           const pad = shape === 'none' ? 10 : 48;
           const avail = size - pad * 2;
           const ratio = Math.min(avail / img.width, avail / img.height);
@@ -591,10 +710,8 @@
           const x = (size - w) / 2;
           const y = (size - h) / 2;
 
-          // Canvas temporário para remover branco se solicitado
           const tempC = document.createElement('canvas');
-          tempC.width = w;
-          tempC.height = h;
+          tempC.width = w; tempC.height = h;
           const tempCtx = tempC.getContext('2d');
           tempCtx.drawImage(img, 0, 0, w, h);
 
@@ -602,16 +719,13 @@
             const imgData = tempCtx.getImageData(0, 0, w, h);
             const d = imgData.data;
             for (let i = 0; i < d.length; i += 4) {
-              if (d[i] > 235 && d[i+1] > 235 && d[i+2] > 235) {
-                d[i+3] = 0; // Transparente
-              }
+              if (d[i] > 235 && d[i+1] > 235 && d[i+2] > 235) d[i+3] = 0;
             }
             tempCtx.putImageData(imgData, 0, 0);
           }
 
           ctx.drawImage(tempC, x, y);
           if (shape !== 'none') ctx.restore();
-
           state.processedLogoDataUrl = c.toDataURL('image/png');
           resolve(state.processedLogoDataUrl);
         };
@@ -619,28 +733,51 @@
       });
     }
 
-    // Atualiza labels de cor/sliders e renderiza QR + Moldura
+    // Atualiza UI e Renderiza QR Code + Pós-Processamento de Formas Customizadas
     async function renderAll() {
       const dataVal = document.getElementById('qrData').value.trim() || "https://example.com";
-      const bgCol = document.getElementById('bgColor').value;
       const isTransparent = document.getElementById('transparentBg').checked;
 
-      const useGrad = document.getElementById('useDotsGradient').checked;
+      // Lê todos os 4 grupos de cores/degradês independentes
+      const bgGrad = document.getElementById('bgGrad').checked;
+      const bgCol1 = document.getElementById('bgColor1').value;
+      const bgCol2 = document.getElementById('bgColor2').value;
+      const bgAng = document.getElementById('bgAngle').value;
+
+      const dotsGrad = document.getElementById('dotsGrad').checked;
       const dCol1 = document.getElementById('dotsColor1').value;
       const dCol2 = document.getElementById('dotsColor2').value;
-      const dAngle = parseInt(document.getElementById('dotsAngle').value);
+      const dAng = document.getElementById('dotsAngle').value;
 
-      const eyeBorderCol = document.getElementById('eyeBorderColor').value;
-      const eyeCenterCol = document.getElementById('eyeCenterColor').value;
+      const ebGrad = document.getElementById('eyeBorderGrad').checked;
+      const ebCol1 = document.getElementById('eyeBorderColor1').value;
+      const ebCol2 = document.getElementById('eyeBorderColor2').value;
+      const ebAng = document.getElementById('eyeBorderAngle').value;
+
+      const ecGrad = document.getElementById('eyeCenterGrad').checked;
+      const ecCol1 = document.getElementById('eyeCenterColor1').value;
+      const ecCol2 = document.getElementById('eyeCenterColor2').value;
+      const ecAng = document.getElementById('eyeCenterAngle').value;
+
       const logoSz = parseFloat(document.getElementById('logoSize').value);
 
-      // Atualiza UI labels
-      document.getElementById('bgColorHex').textContent = bgCol;
+      // Atualiza labels visuais
+      document.getElementById('bgColor1Hex').textContent = bgCol1;
+      document.getElementById('bgColor2Hex').textContent = bgCol2;
+      document.getElementById('bgAngleVal').textContent = bgAng + "°";
+
       document.getElementById('dotsColor1Hex').textContent = dCol1;
       document.getElementById('dotsColor2Hex').textContent = dCol2;
-      document.getElementById('dotsAngleVal').textContent = dAngle + "°";
-      document.getElementById('eyeBorderColorHex').textContent = eyeBorderCol;
-      document.getElementById('eyeCenterColorHex').textContent = eyeCenterCol;
+      document.getElementById('dotsAngleVal').textContent = dAng + "°";
+
+      document.getElementById('eyeBorderColor1Hex').textContent = ebCol1;
+      document.getElementById('eyeBorderColor2Hex').textContent = ebCol2;
+      document.getElementById('eyeBorderAngleVal').textContent = ebAng + "°";
+
+      document.getElementById('eyeCenterColor1Hex').textContent = ecCol1;
+      document.getElementById('eyeCenterColor2Hex').textContent = ecCol2;
+      document.getElementById('eyeCenterAngleVal').textContent = ecAng + "°";
+
       document.getElementById('logoSizeVal').textContent = Math.round(logoSz * 100) + "%";
       document.getElementById('logoFrameBgHex').textContent = document.getElementById('logoFrameBg').value;
       document.getElementById('logoFrameBorderHex').textContent = document.getElementById('logoFrameBorder').value;
@@ -649,50 +786,211 @@
       document.getElementById('fontSizeVal').textContent = document.getElementById('fontSize').value + "px";
       document.getElementById('qrScaleVal').textContent = Math.round(parseFloat(document.getElementById('qrScale').value) * 100) + "%";
 
-      document.getElementById('dotsColor2Group').style.opacity = useGrad ? "1" : "0.4";
-      document.getElementById('dotsAngleGroup').style.opacity = useGrad ? "1" : "0.4";
+      // Habilita/Desabilita visualmente controles de degradê inativos
+      const toggleGradUI = (target, active) => {
+        document.querySelectorAll(`.grad-opt[data-target="${target}"]`).forEach(el => {
+          el.style.opacity = active ? "1" : "0.4";
+        });
+      };
+      toggleGradUI('bg', bgGrad && !isTransparent);
+      toggleGradUI('dots', dotsGrad);
+      toggleGradUI('eyeBorder', ebGrad);
+      toggleGradUI('eyeCenter', ecGrad);
+      document.getElementById('bgControlsBox').style.opacity = isTransparent ? "0.4" : "1";
 
       const logoUrl = await processLogo();
 
-      // Configura cor ou degradê dos pontos
-      const dotsOptions = { type: state.dotsType };
-      if (useGrad) {
-        dotsOptions.gradient = {
-          type: "linear",
-          rotation: (dAngle * Math.PI) / 180,
-          colorStops: [
-            { offset: 0, color: dCol1 },
-            { offset: 1, color: dCol2 }
-          ]
-        };
-      } else {
-        dotsOptions.color = dCol1;
-        dotsOptions.gradient = null;
-      }
+      const isCustomDots = CUSTOM_SHAPES.includes(state.dotsType);
+      const isCustomEyeCenter = CUSTOM_SHAPES.includes(state.cornersDotType);
+
+      // Se usar forma customizada (Estrela/Coração/etc.), geramos uma matriz base quadrada limpa para leitura exata
+      const baseDotsOpt = isCustomDots
+        ? { type: "square", color: "#000000", gradient: null }
+        : { type: state.dotsType, ...buildColorOption(dotsGrad, dCol1, dCol2, dAng) };
+
+      const baseEyeBorderOpt = {
+        type: state.cornersSquareType,
+        ...buildColorOption(ebGrad, ebCol1, ebCol2, ebAng)
+      };
+
+      const baseEyeCenterOpt = isCustomEyeCenter
+        ? { type: "square", color: "#000000", gradient: null }
+        : { type: state.cornersDotType, ...buildColorOption(ecGrad, ecCol1, ecCol2, ecAng) };
+
+      const baseBgOpt = (isTransparent || isCustomDots || isCustomEyeCenter)
+        ? { color: "rgba(0,0,0,0)", gradient: null }
+        : buildColorOption(bgGrad, bgCol1, bgCol2, bgAng);
 
       qrCode.update({
         data: dataVal,
-        image: logoUrl,
-        dotsOptions: dotsOptions,
-        cornersSquareOptions: { color: eyeBorderCol, type: state.cornersSquareType },
-        cornersDotOptions: { color: eyeCenterCol, type: state.cornersDotType },
-        backgroundOptions: { color: isTransparent ? "rgba(0,0,0,0)" : bgCol },
+        image: (isCustomDots || isCustomEyeCenter) ? "" : logoUrl,
+        dotsOptions: baseDotsOpt,
+        cornersSquareOptions: baseEyeBorderOpt,
+        cornersDotOptions: baseEyeCenterOpt,
+        backgroundOptions: baseBgOpt,
         imageOptions: { imageSize: logoSz, margin: 10 }
       });
 
       const rawBlob = await qrCode.getRawData("png");
-      const qrImg = new Image();
-      qrImg.onload = () => composeFinalCanvas(qrImg);
-      qrImg.src = URL.createObjectURL(rawBlob);
+      const rawImg = new Image();
+      rawImg.onload = async () => {
+        if (!isCustomDots && !isCustomEyeCenter) {
+          composeFinalCanvas(rawImg);
+          return;
+        }
+
+        // MOTOR VETORIAL DE FORMAS CUSTOMIZADAS (Estrela, Coração, Losango, Hexágono, Cruz)
+        const processedQrCanvas = await renderCustomVectorQR(rawImg, {
+          isCustomDots, isCustomEyeCenter,
+          dotsGrad, dCol1, dCol2, dAng,
+          ebGrad, ebCol1, ebCol2, ebAng,
+          ecGrad, ecCol1, ecCol2, ecAng,
+          logoUrl, logoSz
+        });
+        composeFinalCanvas(processedQrCanvas);
+      };
+      rawImg.src = URL.createObjectURL(rawBlob);
     }
 
-    // Desenha o Canvas Final (Arte de Fundo + Moldura + QR Code + Texto Posicionado)
-    function composeFinalCanvas(qrImg) {
+    // Lê a matriz de módulos do QR gerado e redesenha com formas customizadas + degradês independentes
+    function renderCustomVectorQR(rawImg, cfg) {
+      return new Promise((resolve) => {
+        const scanC = document.createElement('canvas');
+        scanC.width = QR_SIZE; scanC.height = QR_SIZE;
+        const sCtx = scanC.getContext('2d');
+        sCtx.drawImage(rawImg, 0, 0);
+        const imgData = sCtx.getImageData(0, 0, QR_SIZE, QR_SIZE).data;
+
+        const isDark = (x, y) => {
+          const px = Math.min(QR_SIZE - 1, Math.max(0, Math.round(x)));
+          const py = Math.min(QR_SIZE - 1, Math.max(0, Math.round(y)));
+          return imgData[(py * QR_SIZE + px) * 4 + 3] > 128;
+        };
+
+        // Detecta automaticamente o tamanho de cada módulo (quadradinho) da matriz
+        let startX = 0;
+        while (startX < QR_SIZE && !isDark(startX, QR_MARGIN + 15)) startX++;
+        let endX = startX;
+        while (endX < QR_SIZE && isDark(endX, QR_MARGIN + 15)) endX++;
+        const moduleSize = (endX - startX) / 7;
+        const innerSize = QR_SIZE - startX * 2;
+        const count = Math.round(innerSize / moduleSize);
+        const step = innerSize / count;
+
+        const outC = document.createElement('canvas');
+        outC.width = QR_SIZE; outC.height = QR_SIZE;
+        const oCtx = outC.getContext('2d');
+
+        // Prepara os estilos de preenchimento (Cor Sólida ou Degradê)
+        const dotsFill = cfg.dotsGrad
+          ? createCanvasGradient(oCtx, QR_SIZE, QR_SIZE, cfg.dCol1, cfg.dCol2, cfg.dAng)
+          : cfg.dCol1;
+        const eyeCenterFill = cfg.ecGrad
+          ? createCanvasGradient(oCtx, QR_SIZE, QR_SIZE, cfg.ecCol1, cfg.ecCol2, cfg.ecAng)
+          : cfg.ecCol1;
+
+        // 1. Redesenha os pontos do corpo
+        if (cfg.isCustomDots) {
+          oCtx.fillStyle = dotsFill;
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              // Ignora as 3 áreas dos olhos (7x7 nos cantos)
+              const inTL = r < 7 && c < 7;
+              const inTR = r < 7 && c >= count - 7;
+              const inBL = r >= count - 7 && c < 7;
+              if (inTL || inTR || inBL) continue;
+
+              const cx = startX + (c + 0.5) * step;
+              const cy = startX + (r + 0.5) * step;
+              if (isDark(cx, cy)) {
+                drawCustomShape(oCtx, state.dotsType, cx, cy, step * 0.94);
+              }
+            }
+          }
+        } else {
+          // Mantém os pontos originais da biblioteca e recorta os olhos
+          oCtx.drawImage(rawImg, 0, 0);
+          const eyePx = 7.3 * step;
+          oCtx.clearRect(startX - 5, startX - 5, eyePx, eyePx);
+          oCtx.clearRect(QR_SIZE - startX - eyePx + 5, startX - 5, eyePx, eyePx);
+          oCtx.clearRect(startX - 5, QR_SIZE - startX - eyePx + 5, eyePx, eyePx);
+        }
+
+        // 2. Desenha as 3 Bordas Externas dos Olhos com sua cor/degradê próprio
+        const eyeOrigins = [
+          [startX, startX],
+          [startX + (count - 7) * step, startX],
+          [startX, startX + (count - 7) * step]
+        ];
+
+        const eyeBorderFill = cfg.ebGrad
+          ? createCanvasGradient(oCtx, QR_SIZE, QR_SIZE, cfg.ebCol1, cfg.ebCol2, cfg.ebAng)
+          : cfg.ebCol1;
+
+        eyeOrigins.forEach(([ex, ey]) => {
+          const outerW = 7 * step;
+          const strokeW = step;
+          oCtx.save();
+          oCtx.strokeStyle = eyeBorderFill;
+          oCtx.lineWidth = strokeW;
+          oCtx.beginPath();
+          if (state.cornersSquareType === 'dot') {
+            oCtx.arc(ex + outerW/2, ey + outerW/2, (outerW - strokeW)/2, 0, Math.PI * 2);
+          } else if (state.cornersSquareType === 'extra-rounded') {
+            oCtx.roundRect(ex + strokeW/2, ey + strokeW/2, outerW - strokeW, outerW - strokeW, step * 1.8);
+          } else {
+            oCtx.rect(ex + strokeW/2, ey + strokeW/2, outerW - strokeW, outerW - strokeW);
+          }
+          oCtx.stroke();
+          oCtx.restore();
+
+          // 3. Desenha o Miolo Interno do Olho (3x3 módulos no centro do olho)
+          const centerCx = ex + 3.5 * step;
+          const centerCy = ey + 3.5 * step;
+          const centerSize = 3 * step;
+          oCtx.save();
+          oCtx.fillStyle = eyeCenterFill;
+          if (CUSTOM_SHAPES.includes(state.cornersDotType)) {
+            drawCustomShape(oCtx, state.cornersDotType, centerCx, centerCy, centerSize * 1.05);
+          } else if (state.cornersDotType === 'dot') {
+            oCtx.beginPath();
+            oCtx.arc(centerCx, centerCy, centerSize / 2, 0, Math.PI * 2);
+            oCtx.fill();
+          } else {
+            oCtx.fillRect(centerCx - centerSize/2, centerCy - centerSize/2, centerSize, centerSize);
+          }
+          oCtx.restore();
+        });
+
+        // 4. Desenha a Logo Central por cima se houver
+        if (cfg.logoUrl) {
+          const logoImg = new Image();
+          logoImg.onload = () => {
+            const lDim = innerSize * cfg.logoSz;
+            const lx = (QR_SIZE - lDim) / 2;
+            const ly = (QR_SIZE - lDim) / 2;
+            oCtx.clearRect(lx - 10, ly - 10, lDim + 20, lDim + 20);
+            oCtx.drawImage(logoImg, lx, ly, lDim, lDim);
+            resolve(outC);
+          };
+          logoImg.src = cfg.logoUrl;
+        } else {
+          resolve(outC);
+        }
+      });
+    }
+
+    // Desenha o Canvas Final (Fundo + Moldura + QR Code + Texto Posicionado)
+    function composeFinalCanvas(qrSource) {
       const canvas = document.getElementById('finalCanvas');
       const ctx = canvas.getContext('2d');
 
       const isTransparent = document.getElementById('transparentBg').checked;
-      const bgCol = document.getElementById('bgColor').value;
+      const bgGrad = document.getElementById('bgGrad').checked;
+      const bgCol1 = document.getElementById('bgColor1').value;
+      const bgCol2 = document.getElementById('bgColor2').value;
+      const bgAng = document.getElementById('bgAngle').value;
+
       const text = document.getElementById('cardText').value.trim();
       const textPos = document.getElementById('textPosition').value;
       const textCol = document.getElementById('textColor').value;
@@ -700,7 +998,7 @@
       const frameStyle = document.getElementById('frameStyle').value;
       const frameCol = document.getElementById('frameColor').value;
 
-      // Caso 1: Existe uma arte personalizada importada por baixo
+      // Caso 1: Arte personalizada importada por baixo
       if (state.bgCustomImage) {
         const bgImg = state.bgCustomImage;
         canvas.width = bgImg.width;
@@ -717,16 +1015,16 @@
         const y = (canvas.height - baseDim) / 2 + offY;
 
         if (!isTransparent) {
-          ctx.fillStyle = bgCol;
+          ctx.fillStyle = bgGrad ? createCanvasGradient(ctx, baseDim, baseDim, bgCol1, bgCol2, bgAng) : bgCol1;
           ctx.beginPath();
           ctx.roundRect(x - 20, y - 20, baseDim + 40, baseDim + 40, 24);
           ctx.fill();
         }
-        ctx.drawImage(qrImg, x, y, baseDim, baseDim);
+        ctx.drawImage(qrSource, x, y, baseDim, baseDim);
         return;
       }
 
-      // Caso 2: Layout padrão com Molduras e Texto em 4 direções
+      // Caso 2: Layout padrão com Molduras e Texto
       const pad = frameStyle !== 'none' ? 70 : 30;
       const textSpace = text ? (fontSize + 70) : 0;
 
@@ -746,18 +1044,16 @@
       canvas.height = totalH;
       ctx.clearRect(0, 0, totalW, totalH);
 
-      // Fundo
       if (!isTransparent) {
-        ctx.fillStyle = bgCol;
+        ctx.fillStyle = bgGrad ? createCanvasGradient(ctx, totalW, totalH, bgCol1, bgCol2, bgAng) : bgCol1;
         ctx.beginPath();
         ctx.roundRect(0, 0, totalW, totalH, 36);
         ctx.fill();
       }
 
-      // Desenha o QR Code
-      ctx.drawImage(qrImg, qrX, qrY, QR_SIZE, QR_SIZE);
+      ctx.drawImage(qrSource, qrX, qrY, QR_SIZE, QR_SIZE);
 
-      // Desenha Molduras
+      // Molduras
       ctx.strokeStyle = frameCol;
       ctx.fillStyle = frameCol;
       if (frameStyle === 'simple') {
@@ -779,29 +1075,20 @@
         ctx.beginPath();
         ctx.roundRect(18, 18, totalW - 36, totalH - 36, 34);
         ctx.stroke();
-        // Faixa sólida atrás do texto
-        if (textPos === 'bottom') {
-          ctx.fillRect(18, totalH - textSpace - 18, totalW - 36, textSpace);
-        } else if (textPos === 'top') {
-          ctx.fillRect(18, 18, totalW - 36, textSpace);
-        }
+        if (textPos === 'bottom') ctx.fillRect(18, totalH - textSpace - 18, totalW - 36, textSpace);
+        else if (textPos === 'top') ctx.fillRect(18, 18, totalW - 36, textSpace);
       } else if (frameStyle === 'corners') {
         ctx.lineWidth = 24;
-        const cLen = 140;
-        const m = 28;
+        const cLen = 140, m = 28;
         ctx.beginPath();
-        // Top-Left
         ctx.moveTo(m, m + cLen); ctx.lineTo(m, m); ctx.lineTo(m + cLen, m);
-        // Top-Right
         ctx.moveTo(totalW - m - cLen, m); ctx.lineTo(totalW - m, m); ctx.lineTo(totalW - m, m + cLen);
-        // Bottom-Left
         ctx.moveTo(m, totalH - m - cLen); ctx.lineTo(m, totalH - m); ctx.lineTo(m + cLen, totalH - m);
-        // Bottom-Right
         ctx.moveTo(totalW - m - cLen, totalH - m); ctx.lineTo(totalW - m, totalH - m); ctx.lineTo(totalW - m, totalH - m - cLen);
         ctx.stroke();
       }
 
-      // Desenha o Texto na Posição Escolhida
+      // Texto
       if (text) {
         ctx.save();
         ctx.fillStyle = (frameStyle === 'badge' && (textPos === 'bottom' || textPos === 'top')) ? '#ffffff' : textCol;
@@ -809,11 +1096,9 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        if (textPos === 'bottom') {
-          ctx.fillText(text, totalW / 2, totalH - (textSpace / 2) - 8, totalW - 100);
-        } else if (textPos === 'top') {
-          ctx.fillText(text, totalW / 2, (textSpace / 2) + 12, totalW - 100);
-        } else if (textPos === 'left') {
+        if (textPos === 'bottom') ctx.fillText(text, totalW / 2, totalH - (textSpace / 2) - 8, totalW - 100);
+        else if (textPos === 'top') ctx.fillText(text, totalW / 2, (textSpace / 2) + 12, totalW - 100);
+        else if (textPos === 'left') {
           ctx.translate((textSpace / 2) + 14, totalH / 2);
           ctx.rotate(-Math.PI / 2);
           ctx.fillText(text, 0, 0, totalH - 100);
@@ -826,13 +1111,11 @@
       }
     }
 
-    // Listeners gerais
     document.querySelectorAll('input:not([type="file"]), select').forEach(el => {
       el.addEventListener('input', renderAll);
       el.addEventListener('change', renderAll);
     });
 
-    // Upload da Logo
     document.getElementById('logoInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -852,7 +1135,6 @@
       renderAll();
     });
 
-    // Upload de Arte de Fundo Personalizada
     document.getElementById('bgImageInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -878,7 +1160,6 @@
       renderAll();
     });
 
-    // Downloads (PNG e SVG)
     document.getElementById('downloadPngBtn').addEventListener('click', () => {
       const link = document.createElement('a');
       const name = (document.getElementById('qrTitle').value.trim() || 'qrcode').toLowerCase().replace(/\s+/g, '-');
@@ -894,10 +1175,6 @@
 
     // Firebase: Salvar e Listar Histórico
     document.getElementById('saveFirebaseBtn').addEventListener('click', async () => {
-      if (!db || firebaseConfig.apiKey === "SUA_API_KEY") {
-        alert("Cole suas chaves do Firebase no código antes de salvar!");
-        return;
-      }
       const btn = document.getElementById('saveFirebaseBtn');
       btn.textContent = "Salvando...";
       btn.disabled = true;
@@ -909,14 +1186,23 @@
           dotsType: state.dotsType,
           cornersSquareType: state.cornersSquareType,
           cornersDotType: state.cornersDotType,
-          bgColor: document.getElementById('bgColor').value,
           transparentBg: document.getElementById('transparentBg').checked,
-          useDotsGradient: document.getElementById('useDotsGradient').checked,
+          bgGrad: document.getElementById('bgGrad').checked,
+          bgColor1: document.getElementById('bgColor1').value,
+          bgColor2: document.getElementById('bgColor2').value,
+          bgAngle: document.getElementById('bgAngle').value,
+          dotsGrad: document.getElementById('dotsGrad').checked,
           dotsColor1: document.getElementById('dotsColor1').value,
           dotsColor2: document.getElementById('dotsColor2').value,
           dotsAngle: document.getElementById('dotsAngle').value,
-          eyeBorderColor: document.getElementById('eyeBorderColor').value,
-          eyeCenterColor: document.getElementById('eyeCenterColor').value,
+          eyeBorderGrad: document.getElementById('eyeBorderGrad').checked,
+          eyeBorderColor1: document.getElementById('eyeBorderColor1').value,
+          eyeBorderColor2: document.getElementById('eyeBorderColor2').value,
+          eyeBorderAngle: document.getElementById('eyeBorderAngle').value,
+          eyeCenterGrad: document.getElementById('eyeCenterGrad').checked,
+          eyeCenterColor1: document.getElementById('eyeCenterColor1').value,
+          eyeCenterColor2: document.getElementById('eyeCenterColor2').value,
+          eyeCenterAngle: document.getElementById('eyeCenterAngle').value,
           cardText: document.getElementById('cardText').value,
           textPosition: document.getElementById('textPosition').value,
           textColor: document.getElementById('textColor').value,
@@ -936,8 +1222,6 @@
 
     async function loadHistory() {
       const listEl = document.getElementById('historyList');
-      if (!db || firebaseConfig.apiKey === "SUA_API_KEY") return;
-
       try {
         const q = query(collection(db, "qrcodes"), orderBy("createdAt", "desc"));
         const snap = await getDocs(q);
@@ -963,14 +1247,27 @@
           card.querySelector('.load-btn').addEventListener('click', () => {
             document.getElementById('qrTitle').value = item.title || "";
             document.getElementById('qrData').value = item.data || "";
-            document.getElementById('bgColor').value = item.bgColor || "#ffffff";
             document.getElementById('transparentBg').checked = !!item.transparentBg;
-            document.getElementById('useDotsGradient').checked = item.useDotsGradient !== false;
+            document.getElementById('bgGrad').checked = !!item.bgGrad;
+            document.getElementById('bgColor1').value = item.bgColor1 || item.bgColor || "#ffffff";
+            document.getElementById('bgColor2').value = item.bgColor2 || "#f3e8ff";
+            document.getElementById('bgAngle').value = item.bgAngle || 45;
+
+            document.getElementById('dotsGrad').checked = item.dotsGrad !== undefined ? item.dotsGrad : (item.useDotsGradient !== false);
             document.getElementById('dotsColor1').value = item.dotsColor1 || "#722F37";
             document.getElementById('dotsColor2').value = item.dotsColor2 || "#b8860b";
             document.getElementById('dotsAngle').value = item.dotsAngle || 45;
-            document.getElementById('eyeBorderColor').value = item.eyeBorderColor || "#722F37";
-            document.getElementById('eyeCenterColor').value = item.eyeCenterColor || "#1e293b";
+
+            document.getElementById('eyeBorderGrad').checked = !!item.eyeBorderGrad;
+            document.getElementById('eyeBorderColor1').value = item.eyeBorderColor1 || item.eyeBorderColor || "#722F37";
+            document.getElementById('eyeBorderColor2').value = item.eyeBorderColor2 || "#d97706";
+            document.getElementById('eyeBorderAngle').value = item.eyeBorderAngle || 45;
+
+            document.getElementById('eyeCenterGrad').checked = !!item.eyeCenterGrad;
+            document.getElementById('eyeCenterColor1').value = item.eyeCenterColor1 || item.eyeCenterColor || "#1e293b";
+            document.getElementById('eyeCenterColor2').value = item.eyeCenterColor2 || "#722F37";
+            document.getElementById('eyeCenterAngle').value = item.eyeCenterAngle || 45;
+
             document.getElementById('cardText').value = item.cardText || "";
             document.getElementById('textPosition').value = item.textPosition || "bottom";
             document.getElementById('textColor').value = item.textColor || "#722F37";
@@ -981,7 +1278,6 @@
             state.cornersSquareType = item.cornersSquareType || "extra-rounded";
             state.cornersDotType = item.cornersDotType || "dot";
 
-            // Atualiza seleção visual das miniaturas
             ['dotsStyleGrid', 'cornersSquareGrid', 'cornersDotGrid'].forEach((gId, idx) => {
               const key = ['dotsType', 'cornersSquareType', 'cornersDotType'][idx];
               document.getElementById(gId).querySelectorAll('.visual-option').forEach(o => {
