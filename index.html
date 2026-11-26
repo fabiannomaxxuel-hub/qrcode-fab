@@ -3,222 +3,441 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estúdio QR Code | Gerador Personalizado</title>
-  <!-- Biblioteca de QR Code Estilizado -->
+  <title>Estúdio QR Code PRO | Gerador Gráfico</title>
   <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
   <style>
     :root {
-      --primary: #722F37; /* Marsala */
+      --primary: #722F37;
       --primary-hover: #582228;
-      --accent: #D4AF37;  /* Dourado */
-      --bg: #f4f5f7;
+      --primary-light: #fdf2f2;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1f2937;
-      --border: #e5e7eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; }
 
     header {
-      max-width: 1200px; margin: 0 auto 24px;
+      max-width: 1320px; margin: 0 auto 20px;
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 2px solid var(--primary); padding-bottom: 12px;
     }
-    header h1 { color: var(--primary); font-size: 1.6rem; }
-    header span { font-size: 0.9rem; color: #6b7280; }
+    header h1 { color: var(--primary); font-size: 1.5rem; display: flex; align-items: center; gap: 8px; }
+    .pro-tag { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; letter-spacing: 1px; }
 
     .container {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 420px; gap: 24px;
+      max-width: 1320px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 440px; gap: 24px;
     }
-
-    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
 
     .panel {
-      background: var(--card); border-radius: 12px; padding: 24px;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border);
+      background: var(--card); border-radius: 14px; padding: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid var(--border);
     }
 
+    /* Abas de Navegação do Editor */
+    .tabs {
+      display: flex; gap: 6px; border-bottom: 2px solid var(--border);
+      margin-bottom: 20px; overflow-x: auto; padding-bottom: 6px;
+    }
+    .tab-btn {
+      background: transparent; border: none; padding: 10px 16px;
+      font-weight: 600; font-size: 0.9rem; color: var(--muted);
+      border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #f8fafc; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
     .section-title {
-      font-size: 1rem; font-weight: 700; color: var(--primary);
-      margin: 18px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+      font-size: 0.95rem; font-weight: 700; color: var(--primary);
+      margin: 18px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
     }
     .section-title:first-child { margin-top: 0; }
 
     .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
 
     input[type="text"], input[type="url"], select {
-      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db;
-      border-radius: 8px; font-size: 0.95rem; outline: none; transition: border 0.2s;
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.9rem; outline: none; transition: border 0.2s;
     }
     input[type="text"]:focus, input[type="url"]:focus, select:focus { border-color: var(--primary); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 
+    /* Seletor Visual de Miniaturas */
+    .visual-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;
+    }
+    .visual-option {
+      border: 2px solid var(--border); border-radius: 10px; padding: 8px 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; background: #fff; transition: all 0.15s;
+    }
+    .visual-option:hover { border-color: #94a3b8; background: #f8fafc; }
+    .visual-option.selected {
+      border-color: var(--primary); background: var(--primary-light); color: var(--primary);
+    }
+    .visual-option svg { width: 34px; height: 34px; fill: currentColor; }
+    .visual-option span { font-size: 0.68rem; font-weight: 600; text-align: center; line-height: 1.1; }
+
+    /* Controles de Cor e Checkbox */
     .color-box {
       display: flex; align-items: center; gap: 8px;
-      border: 1px solid #d1d5db; padding: 6px 10px; border-radius: 8px; background: #fff;
+      border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 8px; background: #fff;
     }
-    input[type="color"] { border: none; width: 32px; height: 32px; cursor: pointer; background: none; }
+    input[type="color"] { border: none; width: 28px; height: 28px; cursor: pointer; background: none; }
+    .hex-label { font-size: 0.8rem; font-family: monospace; color: var(--muted); }
+
+    .checkbox-row {
+      display: flex; align-items: center; gap: 8px; cursor: pointer;
+      font-size: 0.85rem; font-weight: 600; color: #334155; margin: 8px 0;
+    }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
 
     input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
     /* Preview Sticky */
     .preview-panel {
-      position: sticky; top: 20px; display: flex; flex-direction: column;
-      align-items: center; text-align: center;
+      position: sticky; top: 20px; display: flex; flex-direction: column; align-items: center;
     }
-
     .canvas-wrapper {
-      background: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 50% / 20px 20px;
+      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+                        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+                        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #ffffff;
       padding: 20px; border-radius: 12px; border: 1px solid var(--border);
-      margin: 16px 0; display: flex; justify-content: center; align-items: center;
-      width: 100%; min-height: 360px;
+      margin: 14px 0; display: flex; justify-content: center; align-items: center;
+      width: 100%; min-height: 380px;
     }
-
     #finalCanvas {
-      max-width: 100%; height: auto; border-radius: 8px;
-      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      max-width: 100%; max-height: 440px; height: auto; border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
     }
 
-    .btn-group { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-    button {
-      padding: 12px 16px; border: none; border-radius: 8px; font-weight: 600;
-      font-size: 0.95rem; cursor: pointer; transition: all 0.2s;
+    .btn-group { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    button.action-btn {
+      padding: 11px 14px; border: none; border-radius: 8px; font-weight: 600;
+      font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: #1f2937; color: #fff; }
-    .btn-secondary:hover { background: #111827; }
-    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-    .btn-outline:hover { background: #fdf2f2; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-dark:hover { background: #0f172a; }
+    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
 
     /* Histórico Firebase */
-    .history-section { max-width: 1200px; margin: 24px auto 0; }
+    .history-section { max-width: 1320px; margin: 24px auto 0; }
     .history-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px; margin-top: 16px;
+      gap: 14px; margin-top: 14px;
     }
     .history-card {
       background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .history-card h4 { color: var(--primary); margin-bottom: 4px; font-size: 1rem; }
-    .history-card p { font-size: 0.8rem; color: #6b7280; word-break: break-all; margin-bottom: 12px; }
-    .history-actions { display: flex; gap: 8px; }
-    .history-actions button { padding: 6px 10px; font-size: 0.8rem; flex: 1; }
+    .history-card h4 { color: var(--primary); margin-bottom: 4px; font-size: 0.95rem; }
+    .history-card p { font-size: 0.78rem; color: var(--muted); word-break: break-all; margin-bottom: 10px; }
+    .history-actions { display: flex; gap: 6px; }
+    .history-actions button { padding: 6px 10px; font-size: 0.78rem; flex: 1; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
     .btn-danger { background: #fee2e2; color: #b91c1c; }
-    .btn-danger:hover { background: #fecaca; }
-
-    .badge {
-      display: inline-block; padding: 2px 8px; font-size: 0.75rem;
-      border-radius: 99px; background: #fef3c7; color: #92400e; margin-bottom: 8px;
-    }
   </style>
 </head>
 <body>
 
   <header>
     <div>
-      <h1>Estúdio QR Code</h1>
-      <span>Gerador direto, sem anúncios e com salvamento em nuvem</span>
+      <h1>Estúdio QR Code <span class="pro-tag">PRO</span></h1>
+      <span style="font-size: 0.82rem; color: var(--muted);">Personalização completa, degradês, molduras e exportação em alta resolução</span>
     </div>
-    <div id="firebaseStatus" style="font-size: 0.85rem; font-weight: 600; color: #059669;">
+    <div id="firebaseStatus" style="font-size: 0.82rem; font-weight: 600; color: #059669;">
       ● Conectado ao Firebase
     </div>
   </header>
 
   <div class="container">
-    <!-- PAINEL DE CONTROLES -->
+    <!-- PAINEL DE EDIÇÃO COM ABAS -->
     <div class="panel">
-      <div class="section-title">1. Conteúdo e Identificação</div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label for="qrTitle">Nome do Projeto (para salvar)</label>
-          <input type="text" id="qrTitle" placeholder="Ex: Inscrição Evento / Instagram" value="Meu QR Code">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-formas">1. Formas e Olhos</button>
+        <button class="tab-btn" data-tab="tab-cores">2. Cores e Degradê</button>
+        <button class="tab-btn" data-tab="tab-logo">3. Logo Central</button>
+        <button class="tab-btn" data-tab="tab-moldura">4. Texto e Molduras</button>
+      </div>
+
+      <!-- DADOS FIXOS NO TOPO -->
+      <div class="grid-2" style="margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border);">
+        <div class="form-group" style="margin:0;">
+          <label for="qrTitle">Nome do Projeto</label>
+          <input type="text" id="qrTitle" value="Inscrição Oficina">
         </div>
-        <div class="form-group">
-          <label for="qrData">Link (URL) ou Texto do QR Code *</label>
-          <input type="url" id="qrData" placeholder="https://..." value="https://google.com">
+        <div class="form-group" style="margin:0;">
+          <label for="qrData">Link (URL) ou Texto *</label>
+          <input type="url" id="qrData" value="https://script.google.com">
         </div>
       </div>
 
-      <div class="section-title">2. Cores e Estilo dos Pontos</div>
-      <div class="grid-3">
-        <div class="form-group">
-          <label>Cor dos Pontos</label>
-          <div class="color-box">
-            <input type="color" id="dotsColor" value="#722F37">
-            <span id="dotsColorHex">#722F37</span>
+      <!-- ABA 1: FORMAS E OLHOS -->
+      <div id="tab-formas" class="tab-content active">
+        <div class="section-title">Estilo dos Pontos (Corpo do QR)</div>
+        <div class="visual-grid" id="dotsStyleGrid">
+          <div class="visual-option selected" data-val="rounded">
+            <svg viewBox="0 0 36 36"><rect x="4" y="4" width="12" height="12" rx="4"/><rect x="20" y="4" width="12" height="12" rx="4"/><rect x="4" y="20" width="12" height="12" rx="4"/><rect x="20" y="20" width="12" height="12" rx="4"/></svg>
+            <span>Arredondado</span>
+          </div>
+          <div class="visual-option" data-val="dots">
+            <svg viewBox="0 0 36 36"><circle cx="10" cy="10" r="6"/><circle cx="26" cy="10" r="6"/><circle cx="10" cy="26" r="6"/><circle cx="26" cy="26" r="6"/></svg>
+            <span>Bolinhas</span>
+          </div>
+          <div class="visual-option" data-val="square">
+            <svg viewBox="0 0 36 36"><rect x="4" y="4" width="12" height="12"/><rect x="20" y="4" width="12" height="12"/><rect x="4" y="20" width="12" height="12"/><rect x="20" y="20" width="12" height="12"/></svg>
+            <span>Quadrado</span>
+          </div>
+          <div class="visual-option" data-val="extra-rounded">
+            <svg viewBox="0 0 36 36"><rect x="4" y="4" width="12" height="28" rx="6"/><rect x="20" y="4" width="12" height="12" rx="6"/><rect x="20" y="20" width="12" height="12" rx="6"/></svg>
+            <span>Fluido</span>
+          </div>
+          <div class="visual-option" data-val="classy">
+            <svg viewBox="0 0 36 36"><path d="M4 4h12v12H8a4 4 0 0 1-4-4V4zm16 0h8a4 4 0 0 1 4 4v8H20V4zM4 20h12v12H4V20zm16 0h12v8a4 4 0 0 1-4 4h-8V20z"/></svg>
+            <span>Clássico</span>
+          </div>
+          <div class="visual-option" data-val="classy-rounded">
+            <svg viewBox="0 0 36 36"><path d="M4 8a4 4 0 0 1 4-4h8v12H8a4 4 0 0 1-4-4V8zm16-4h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-8V4zM4 20h12v12H8a4 4 0 0 1-4-4v-8zm16 0h12v8a4 4 0 0 1-4 4h-8V20z"/></svg>
+            <span>Pétala</span>
           </div>
         </div>
-        <div class="form-group">
-          <label>Cor dos Cantos (Olhos)</label>
-          <div class="color-box">
-            <input type="color" id="cornersColor" value="#1f2937">
-            <span id="cornersColorHex">#1f2937</span>
+
+        <div class="section-title">Borda Externa dos Olhos (Cantos)</div>
+        <div class="visual-grid" id="cornersSquareGrid">
+          <div class="visual-option selected" data-val="extra-rounded">
+            <svg viewBox="0 0 36 36"><rect x="4" y="4" width="28" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+            <span>Suave</span>
+          </div>
+          <div class="visual-option" data-val="square">
+            <svg viewBox="0 0 36 36"><rect x="4" y="4" width="28" height="28" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+            <span>Quadrado</span>
+          </div>
+          <div class="visual-option" data-val="dot">
+            <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+            <span>Circular</span>
           </div>
         </div>
-        <div class="form-group">
-          <label>Cor de Fundo</label>
-          <div class="color-box">
-            <input type="color" id="bgColor" value="#ffffff">
-            <span id="bgColorHex">#ffffff</span>
+
+        <div class="section-title">Miolo Interno dos Olhos (Centro dos Cantos)</div>
+        <div class="visual-grid" id="cornersDotGrid">
+          <div class="visual-option selected" data-val="dot">
+            <svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35"/><circle cx="18" cy="18" r="8"/></svg>
+            <span>Bolinha</span>
+          </div>
+          <div class="visual-option" data-val="square">
+            <svg viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35"/><rect x="10" y="10" width="16" height="16"/></svg>
+            <span>Quadrado</span>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label for="dotsType">Formato dos Pontos</label>
-          <select id="dotsType">
-            <option value="rounded">Arredondado (Moderno)</option>
-            <option value="dots">Bolinhas</option>
-            <option value="classy">Clássico</option>
-            <option value="classy-rounded">Clássico Arredondado</option>
-            <option value="square">Quadrado Tradicional</option>
-            <option value="extra-rounded">Extra Arredondado</option>
-          </select>
+      <!-- ABA 2: CORES E DEGRADÊ -->
+      <div id="tab-cores" class="tab-content">
+        <div class="section-title">Fundo do QR Code</div>
+        <div class="grid-2" style="align-items: center;">
+          <div class="form-group" style="margin:0;">
+            <label>Cor do Fundo</label>
+            <div class="color-box">
+              <input type="color" id="bgColor" value="#ffffff">
+              <span class="hex-label" id="bgColorHex">#ffffff</span>
+            </div>
+          </div>
+          <label class="checkbox-row" style="margin-top: 18px;">
+            <input type="checkbox" id="transparentBg">
+            Baixar Sem Fundo (Transparente)
+          </label>
         </div>
-        <div class="form-group">
-          <label for="cornersType">Formato dos Cantos</label>
-          <select id="cornersType">
-            <option value="extra-rounded">Extra Arredondado</option>
-            <option value="square">Quadrado</option>
-            <option value="dot">Redondo</option>
-          </select>
+
+        <div class="section-title">Cores dos Pontos (Corpo)</div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="useDotsGradient" checked>
+          Ativar Degradê nos Pontos
+        </label>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Cor Inicial</label>
+            <div class="color-box">
+              <input type="color" id="dotsColor1" value="#722F37">
+              <span class="hex-label" id="dotsColor1Hex">#722F37</span>
+            </div>
+          </div>
+          <div class="form-group" id="dotsColor2Group">
+            <label>Cor Final</label>
+            <div class="color-box">
+              <input type="color" id="dotsColor2" value="#b8860b">
+              <span class="hex-label" id="dotsColor2Hex">#b8860b</span>
+            </div>
+          </div>
+          <div class="form-group" id="dotsAngleGroup">
+            <label>Direção (<span id="dotsAngleVal">45°</span>)</label>
+            <input type="range" id="dotsAngle" min="0" max="360" step="15" value="45">
+          </div>
+        </div>
+
+        <div class="section-title">Cores Individuais dos Olhos (Cantos)</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Cor da Borda Externa do Olho</label>
+            <div class="color-box">
+              <input type="color" id="eyeBorderColor" value="#722F37">
+              <span class="hex-label" id="eyeBorderColorHex">#722F37</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Cor do Miolo Interno do Olho</label>
+            <div class="color-box">
+              <input type="color" id="eyeCenterColor" value="#1e293b">
+              <span class="hex-label" id="eyeCenterColorHex">#1e293b</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="section-title">3. Logo Central (Opcional)</div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label for="logoInput">Escolher Imagem (PNG/JPG/SVG)</label>
-          <input type="file" id="logoInput" accept="image/*">
+      <!-- ABA 3: LOGO CENTRAL -->
+      <div id="tab-logo" class="tab-content">
+        <div class="section-title">Imagem Central</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="logoInput">Importar Logo (PNG/JPG/SVG)</label>
+            <input type="file" id="logoInput" accept="image/*">
+          </div>
+          <div class="form-group">
+            <label>Tamanho da Logo: <span id="logoSizeVal">35%</span></label>
+            <input type="range" id="logoSize" min="0.15" max="0.45" step="0.02" value="0.35">
+          </div>
         </div>
-        <div class="form-group">
-          <label for="logoSize">Tamanho da Logo: <span id="logoSizeVal">35%</span></label>
-          <input type="range" id="logoSize" min="0.15" max="0.45" step="0.05" value="0.35">
+
+        <button type="button" id="clearLogoBtn" class="action-btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem; margin-bottom: 12px; display: none;">
+          ✕ Remover Logo
+        </button>
+
+        <div class="section-title">Tratamento e Moldura da Logo</div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="removeLogoWhite">
+          Remover fundo branco da logo automaticamente (deixar transparente)
+        </label>
+
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="form-group">
+            <label for="logoFrameShape">Moldura na Logo</label>
+            <select id="logoFrameShape">
+              <option value="none">Sem moldura (Livre)</option>
+              <option value="circle">Círculo com borda</option>
+              <option value="rounded">Quadrado Arredondado</option>
+              <option value="square">Quadrado Reto</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fundo da Moldura</label>
+            <div class="color-box">
+              <input type="color" id="logoFrameBg" value="#ffffff">
+              <span class="hex-label" id="logoFrameBgHex">#ffffff</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Borda da Moldura</label>
+            <div class="color-box">
+              <input type="color" id="logoFrameBorder" value="#722F37">
+              <span class="hex-label" id="logoFrameBorderHex">#722F37</span>
+            </div>
+          </div>
         </div>
       </div>
-      <button type="button" id="clearLogoBtn" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; margin-bottom: 10px; display: none;">
-        Remover Logo
-      </button>
 
-      <div class="section-title">4. Legenda Inferior (Texto abaixo do QR)</div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label for="bottomText">Texto embaixo (deixe vazio se não quiser)</label>
-          <input type="text" id="bottomText" placeholder="Ex: APONTE A CÂMERA AQUI" value="APONTE A CÂMERA">
+      <!-- ABA 4: TEXTO E MOLDURAS DO CARD -->
+      <div id="tab-moldura" class="tab-content">
+        <div class="section-title">Texto / Legenda do QR Code</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cardText">Texto (deixe vazio se não quiser)</label>
+            <input type="text" id="cardText" value="CONFIRME SUA PRESENÇA">
+          </div>
+          <div class="form-group">
+            <label for="textPosition">Posição do Texto</label>
+            <select id="textPosition">
+              <option value="bottom">Embaixo do QR Code</option>
+              <option value="top">No Topo do QR Code</option>
+              <option value="left">Na Lateral Esquerda</option>
+              <option value="right">Na Lateral Direita</option>
+            </select>
+          </div>
         </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Cor do Texto</label>
+            <div class="color-box">
+              <input type="color" id="textColor" value="#722F37">
+              <span class="hex-label" id="textColorHex">#722F37</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tamanho da Fonte: <span id="fontSizeVal">52px</span></label>
+            <input type="range" id="fontSize" min="28" max="80" step="2" value="52">
+          </div>
+        </div>
+
+        <div class="section-title">Molduras Prontas ao Redor</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="frameStyle">Estilo da Moldura</label>
+            <select id="frameStyle">
+              <option value="none">Sem Moldura</option>
+              <option value="simple">Borda Simples Arredondada</option>
+              <option value="double">Borda Dupla Elegante</option>
+              <option value="badge">Plaquinha / Etiqueta Destacada</option>
+              <option value="corners">Cantoneiras Modernas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cor da Moldura</label>
+            <div class="color-box">
+              <input type="color" id="frameColor" value="#722F37">
+              <span class="hex-label" id="frameColorHex">#722F37</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Importar Imagem/Arte de Fundo por Baixo (Opcional)</div>
         <div class="form-group">
-          <label>Cor do Texto Inferior</label>
-          <div class="color-box">
-            <input type="color" id="textColor" value="#722F37">
-            <span id="textColorHex">#722F37</span>
+          <label for="bgImageInput">Subir arte pronta (Canva/Corel) para ficar por baixo do QR</label>
+          <input type="file" id="bgImageInput" accept="image/*">
+        </div>
+        <button type="button" id="clearBgImgBtn" class="action-btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem; margin-bottom: 10px; display: none;">
+          ✕ Remover Arte de Fundo
+        </button>
+        <div id="bgImgControls" style="display: none;">
+          <div class="grid-3">
+            <div class="form-group">
+              <label>Tamanho QR: <span id="qrScaleVal">65%</span></label>
+              <input type="range" id="qrScale" min="0.25" max="0.95" step="0.05" value="0.65">
+            </div>
+            <div class="form-group">
+              <label>Posição Horizontal (X)</label>
+              <input type="range" id="qrOffsetX" min="-400" max="400" step="10" value="0">
+            </div>
+            <div class="form-group">
+              <label>Posição Vertical (Y)</label>
+              <input type="range" id="qrOffsetY" min="-400" max="400" step="10" value="0">
+            </div>
           </div>
         </div>
       </div>
@@ -226,34 +445,35 @@
 
     <!-- PAINEL DE PREVIEW E DOWNLOAD -->
     <div class="panel preview-panel">
-      <h3 style="color: var(--primary);">Pré-visualização em Alta Resolução</h3>
+      <h3 style="color: var(--primary); font-size: 1.05rem;">Pré-visualização em Tempo Real</h3>
       <div class="canvas-wrapper">
         <canvas id="finalCanvas"></canvas>
       </div>
 
       <div class="btn-group">
-        <button id="downloadPngBtn" class="btn-primary">⬇ Baixar PNG (Alta Resolução)</button>
-        <button id="saveFirebaseBtn" class="btn-secondary">☁ Salvar Configuração no Histórico</button>
+        <div class="btn-row">
+          <button id="downloadPngBtn" class="action-btn btn-primary">⬇ Baixar PNG (HD)</button>
+          <button id="downloadSvgBtn" class="action-btn btn-outline">⬇ Baixar SVG (Vetor)</button>
+        </div>
+        <button id="saveFirebaseBtn" class="action-btn btn-dark">☁ Salvar Projeto no Histórico</button>
       </div>
     </div>
   </div>
 
-  <!-- HISTÓRICO SALVO NO FIREBASE -->
+  <!-- HISTÓRICO FIREBASE -->
   <div class="history-section panel">
-    <div class="section-title" style="margin-top: 0;">QR Codes Salvos na Nuvem (Firebase)</div>
-    <p style="font-size: 0.85rem; color: #6b7280;">Clique em "Carregar" para editar ou baixar novamente qualquer configuração salva.</p>
+    <div class="section-title" style="margin-top: 0;">Projetos Salvos na Nuvem (Firebase)</div>
     <div id="historyList" class="history-grid">
-      <p style="color: #9ca3af; font-size: 0.9rem;">Carregando histórico...</p>
+      <p style="color: var(--muted); font-size: 0.85rem;">Carregando histórico...</p>
     </div>
   </div>
 
-  <!-- SCRIPT PRINCIPAL + FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE:
+    // COLE AQUI AS SUAS CREDENCIAIS DO FIREBASE:
     // =========================================================================
     const firebaseConfig = {
   apiKey: "AIzaSyDOtUMZOmdzcVdzTdbDjtGPcG-GJy9yX_8",
@@ -265,206 +485,473 @@
   measurementId: "G-D91BQ5ZE6B"
 };
 
-    // Inicializa Firebase
     let db = null;
     try {
       const app = initializeApp(firebaseConfig);
       db = getFirestore(app);
     } catch (e) {
-      document.getElementById('firebaseStatus').textContent = "⚠ Configure as chaves do Firebase no código";
+      document.getElementById('firebaseStatus').textContent = "⚠ Configure o firebaseConfig";
       document.getElementById('firebaseStatus').style.color = "#d97706";
     }
 
-    // Estado da aplicação
-    let uploadedLogoDataUrl = "";
-    const QR_RESOLUTION = 1000; // Alta definição para impressão
-
-    // Instância base do QRCodeStyling
-    const qrCode = new QRCodeStyling({
-      width: QR_RESOLUTION,
-      height: QR_RESOLUTION,
-      type: "canvas",
-      data: "https://google.com",
-      image: "",
-      margin: 40,
-      qrOptions: { errorCorrectionLevel: "H" }, // Nível H permite logo no meio sem quebrar leitura
-      dotsOptions: { color: "#722F37", type: "rounded" },
-      backgroundOptions: { color: "#ffffff" },
-      cornersSquareOptions: { color: "#1f2937", type: "extra-rounded" },
-      imageOptions: { crossOrigin: "anonymous", margin: 15, imageSize: 0.35 }
-    });
-
-    // Elementos DOM
-    const inputs = {
-      title: document.getElementById('qrTitle'),
-      data: document.getElementById('qrData'),
-      dotsColor: document.getElementById('dotsColor'),
-      cornersColor: document.getElementById('cornersColor'),
-      bgColor: document.getElementById('bgColor'),
-      dotsType: document.getElementById('dotsType'),
-      cornersType: document.getElementById('cornersType'),
-      logoInput: document.getElementById('logoInput'),
-      logoSize: document.getElementById('logoSize'),
-      bottomText: document.getElementById('bottomText'),
-      textColor: document.getElementById('textColor')
+    // Estado do Editor
+    const state = {
+      dotsType: "rounded",
+      cornersSquareType: "extra-rounded",
+      cornersDotType: "dot",
+      rawLogoDataUrl: "",
+      processedLogoDataUrl: "",
+      bgCustomImage: null
     };
 
-    const finalCanvas = document.getElementById('finalCanvas');
-    const ctx = finalCanvas.getContext('2d');
+    const QR_SIZE = 1000;
+    const qrCode = new QRCodeStyling({
+      width: QR_SIZE,
+      height: QR_SIZE,
+      type: "canvas",
+      data: "https://script.google.com",
+      margin: 30,
+      qrOptions: { errorCorrectionLevel: "H" },
+      imageOptions: { crossOrigin: "anonymous", margin: 12, imageSize: 0.35 }
+    });
 
-    // Atualiza o QR Code e desenha o card final (QR + Texto inferior)
-    async function renderQRCode() {
-      const dataVal = inputs.data.value.trim() || "https://example.com";
-      const dotsCol = inputs.dotsColor.value;
-      const cornersCol = inputs.cornersColor.value;
-      const bgCol = inputs.bgColor.value;
-      const dotsTp = inputs.dotsType.value;
-      const cornersTp = inputs.cornersType.value;
-      const logoSz = parseFloat(inputs.logoSize.value);
-      const bText = inputs.bottomText.value.trim();
-      const txtCol = inputs.textColor.value;
+    // Controle de Abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
 
-      // Atualiza labels hex
-      document.getElementById('dotsColorHex').textContent = dotsCol;
-      document.getElementById('cornersColorHex').textContent = cornersCol;
+    // Controle dos Seletores Visuais (Miniaturas)
+    function bindVisualGrid(gridId, stateKey) {
+      const grid = document.getElementById(gridId);
+      grid.querySelectorAll('.visual-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          grid.querySelectorAll('.visual-option').forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          state[stateKey] = opt.dataset.val;
+          renderAll();
+        });
+      });
+    }
+    bindVisualGrid('dotsStyleGrid', 'dotsType');
+    bindVisualGrid('cornersSquareGrid', 'cornersSquareType');
+    bindVisualGrid('cornersDotGrid', 'cornersDotType');
+
+    // Processamento da Logo (Remover fundo branco + Aplicar moldura na logo)
+    function processLogo() {
+      return new Promise((resolve) => {
+        if (!state.rawLogoDataUrl) {
+          state.processedLogoDataUrl = "";
+          resolve("");
+          return;
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          const size = 400;
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+
+          const shape = document.getElementById('logoFrameShape').value;
+          const frameBg = document.getElementById('logoFrameBg').value;
+          const frameBorder = document.getElementById('logoFrameBorder').value;
+          const removeWhite = document.getElementById('removeLogoWhite').checked;
+
+          // Desenha moldura da logo se ativada
+          if (shape !== 'none') {
+            ctx.save();
+            ctx.beginPath();
+            if (shape === 'circle') {
+              ctx.arc(size/2, size/2, size/2 - 12, 0, Math.PI * 2);
+            } else if (shape === 'rounded') {
+              ctx.roundRect(12, 12, size - 24, size - 24, 65);
+            } else {
+              ctx.rect(12, 12, size - 24, size - 24);
+            }
+            ctx.fillStyle = frameBg;
+            ctx.fill();
+            ctx.lineWidth = 18;
+            ctx.strokeStyle = frameBorder;
+            ctx.stroke();
+            ctx.clip();
+          }
+
+          // Desenha a logo centralizada mantendo proporção
+          const pad = shape === 'none' ? 10 : 48;
+          const avail = size - pad * 2;
+          const ratio = Math.min(avail / img.width, avail / img.height);
+          const w = img.width * ratio;
+          const h = img.height * ratio;
+          const x = (size - w) / 2;
+          const y = (size - h) / 2;
+
+          // Canvas temporário para remover branco se solicitado
+          const tempC = document.createElement('canvas');
+          tempC.width = w;
+          tempC.height = h;
+          const tempCtx = tempC.getContext('2d');
+          tempCtx.drawImage(img, 0, 0, w, h);
+
+          if (removeWhite) {
+            const imgData = tempCtx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i] > 235 && d[i+1] > 235 && d[i+2] > 235) {
+                d[i+3] = 0; // Transparente
+              }
+            }
+            tempCtx.putImageData(imgData, 0, 0);
+          }
+
+          ctx.drawImage(tempC, x, y);
+          if (shape !== 'none') ctx.restore();
+
+          state.processedLogoDataUrl = c.toDataURL('image/png');
+          resolve(state.processedLogoDataUrl);
+        };
+        img.src = state.rawLogoDataUrl;
+      });
+    }
+
+    // Atualiza labels de cor/sliders e renderiza QR + Moldura
+    async function renderAll() {
+      const dataVal = document.getElementById('qrData').value.trim() || "https://example.com";
+      const bgCol = document.getElementById('bgColor').value;
+      const isTransparent = document.getElementById('transparentBg').checked;
+
+      const useGrad = document.getElementById('useDotsGradient').checked;
+      const dCol1 = document.getElementById('dotsColor1').value;
+      const dCol2 = document.getElementById('dotsColor2').value;
+      const dAngle = parseInt(document.getElementById('dotsAngle').value);
+
+      const eyeBorderCol = document.getElementById('eyeBorderColor').value;
+      const eyeCenterCol = document.getElementById('eyeCenterColor').value;
+      const logoSz = parseFloat(document.getElementById('logoSize').value);
+
+      // Atualiza UI labels
       document.getElementById('bgColorHex').textContent = bgCol;
-      document.getElementById('textColorHex').textContent = txtCol;
+      document.getElementById('dotsColor1Hex').textContent = dCol1;
+      document.getElementById('dotsColor2Hex').textContent = dCol2;
+      document.getElementById('dotsAngleVal').textContent = dAngle + "°";
+      document.getElementById('eyeBorderColorHex').textContent = eyeBorderCol;
+      document.getElementById('eyeCenterColorHex').textContent = eyeCenterCol;
       document.getElementById('logoSizeVal').textContent = Math.round(logoSz * 100) + "%";
+      document.getElementById('logoFrameBgHex').textContent = document.getElementById('logoFrameBg').value;
+      document.getElementById('logoFrameBorderHex').textContent = document.getElementById('logoFrameBorder').value;
+      document.getElementById('textColorHex').textContent = document.getElementById('textColor').value;
+      document.getElementById('frameColorHex').textContent = document.getElementById('frameColor').value;
+      document.getElementById('fontSizeVal').textContent = document.getElementById('fontSize').value + "px";
+      document.getElementById('qrScaleVal').textContent = Math.round(parseFloat(document.getElementById('qrScale').value) * 100) + "%";
+
+      document.getElementById('dotsColor2Group').style.opacity = useGrad ? "1" : "0.4";
+      document.getElementById('dotsAngleGroup').style.opacity = useGrad ? "1" : "0.4";
+
+      const logoUrl = await processLogo();
+
+      // Configura cor ou degradê dos pontos
+      const dotsOptions = { type: state.dotsType };
+      if (useGrad) {
+        dotsOptions.gradient = {
+          type: "linear",
+          rotation: (dAngle * Math.PI) / 180,
+          colorStops: [
+            { offset: 0, color: dCol1 },
+            { offset: 1, color: dCol2 }
+          ]
+        };
+      } else {
+        dotsOptions.color = dCol1;
+        dotsOptions.gradient = null;
+      }
 
       qrCode.update({
         data: dataVal,
-        image: uploadedLogoDataUrl,
-        dotsOptions: { color: dotsCol, type: dotsTp },
-        cornersSquareOptions: { color: cornersCol, type: cornersTp },
-        backgroundOptions: { color: bgCol },
-        imageOptions: { imageSize: logoSz, margin: 15 }
+        image: logoUrl,
+        dotsOptions: dotsOptions,
+        cornersSquareOptions: { color: eyeBorderCol, type: state.cornersSquareType },
+        cornersDotOptions: { color: eyeCenterCol, type: state.cornersDotType },
+        backgroundOptions: { color: isTransparent ? "rgba(0,0,0,0)" : bgCol },
+        imageOptions: { imageSize: logoSz, margin: 10 }
       });
 
-      // Obtém o blob/imagem gerada pela biblioteca para compor com o texto inferior
-      const rawData = await qrCode.getRawData("png");
-      const img = new Image();
-      img.onload = () => {
-        const extraHeight = bText ? 130 : 0;
-        finalCanvas.width = QR_RESOLUTION;
-        finalCanvas.height = QR_RESOLUTION + extraHeight;
-
-        // Fundo completo do card
-        ctx.fillStyle = bgCol;
-        ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
-
-        // Desenha o QR Code
-        ctx.drawImage(img, 0, 0, QR_RESOLUTION, QR_RESOLUTION);
-
-        // Desenha o texto inferior se houver
-        if (bText) {
-          ctx.fillStyle = txtCol;
-          ctx.font = "bold 54px 'Segoe UI', Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(bText, QR_RESOLUTION / 2, QR_RESOLUTION + 45, QR_RESOLUTION - 80);
-        }
-      };
-      img.src = URL.createObjectURL(rawData);
+      const rawBlob = await qrCode.getRawData("png");
+      const qrImg = new Image();
+      qrImg.onload = () => composeFinalCanvas(qrImg);
+      qrImg.src = URL.createObjectURL(rawBlob);
     }
 
-    // Listeners de atualização em tempo real
-    Object.values(inputs).forEach(el => {
-      if (el.type !== 'file') {
-        el.addEventListener('input', renderQRCode);
+    // Desenha o Canvas Final (Arte de Fundo + Moldura + QR Code + Texto Posicionado)
+    function composeFinalCanvas(qrImg) {
+      const canvas = document.getElementById('finalCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const isTransparent = document.getElementById('transparentBg').checked;
+      const bgCol = document.getElementById('bgColor').value;
+      const text = document.getElementById('cardText').value.trim();
+      const textPos = document.getElementById('textPosition').value;
+      const textCol = document.getElementById('textColor').value;
+      const fontSize = parseInt(document.getElementById('fontSize').value);
+      const frameStyle = document.getElementById('frameStyle').value;
+      const frameCol = document.getElementById('frameColor').value;
+
+      // Caso 1: Existe uma arte personalizada importada por baixo
+      if (state.bgCustomImage) {
+        const bgImg = state.bgCustomImage;
+        canvas.width = bgImg.width;
+        canvas.height = bgImg.height;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bgImg, 0, 0);
+
+        const scale = parseFloat(document.getElementById('qrScale').value);
+        const offX = parseInt(document.getElementById('qrOffsetX').value);
+        const offY = parseInt(document.getElementById('qrOffsetY').value);
+
+        const baseDim = Math.min(canvas.width, canvas.height) * scale;
+        const x = (canvas.width - baseDim) / 2 + offX;
+        const y = (canvas.height - baseDim) / 2 + offY;
+
+        if (!isTransparent) {
+          ctx.fillStyle = bgCol;
+          ctx.beginPath();
+          ctx.roundRect(x - 20, y - 20, baseDim + 40, baseDim + 40, 24);
+          ctx.fill();
+        }
+        ctx.drawImage(qrImg, x, y, baseDim, baseDim);
+        return;
       }
+
+      // Caso 2: Layout padrão com Molduras e Texto em 4 direções
+      const pad = frameStyle !== 'none' ? 70 : 30;
+      const textSpace = text ? (fontSize + 70) : 0;
+
+      let totalW = QR_SIZE + pad * 2;
+      let totalH = QR_SIZE + pad * 2;
+      let qrX = pad;
+      let qrY = pad;
+
+      if (text) {
+        if (textPos === 'bottom') { totalH += textSpace; }
+        if (textPos === 'top') { totalH += textSpace; qrY += textSpace; }
+        if (textPos === 'left') { totalW += textSpace; qrX += textSpace; }
+        if (textPos === 'right') { totalW += textSpace; }
+      }
+
+      canvas.width = totalW;
+      canvas.height = totalH;
+      ctx.clearRect(0, 0, totalW, totalH);
+
+      // Fundo
+      if (!isTransparent) {
+        ctx.fillStyle = bgCol;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, totalW, totalH, 36);
+        ctx.fill();
+      }
+
+      // Desenha o QR Code
+      ctx.drawImage(qrImg, qrX, qrY, QR_SIZE, QR_SIZE);
+
+      // Desenha Molduras
+      ctx.strokeStyle = frameCol;
+      ctx.fillStyle = frameCol;
+      if (frameStyle === 'simple') {
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.roundRect(22, 22, totalW - 44, totalH - 44, 34);
+        ctx.stroke();
+      } else if (frameStyle === 'double') {
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.roundRect(18, 18, totalW - 36, totalH - 36, 34);
+        ctx.stroke();
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(38, 38, totalW - 76, totalH - 76, 22);
+        ctx.stroke();
+      } else if (frameStyle === 'badge' && text) {
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.roundRect(18, 18, totalW - 36, totalH - 36, 34);
+        ctx.stroke();
+        // Faixa sólida atrás do texto
+        if (textPos === 'bottom') {
+          ctx.fillRect(18, totalH - textSpace - 18, totalW - 36, textSpace);
+        } else if (textPos === 'top') {
+          ctx.fillRect(18, 18, totalW - 36, textSpace);
+        }
+      } else if (frameStyle === 'corners') {
+        ctx.lineWidth = 24;
+        const cLen = 140;
+        const m = 28;
+        ctx.beginPath();
+        // Top-Left
+        ctx.moveTo(m, m + cLen); ctx.lineTo(m, m); ctx.lineTo(m + cLen, m);
+        // Top-Right
+        ctx.moveTo(totalW - m - cLen, m); ctx.lineTo(totalW - m, m); ctx.lineTo(totalW - m, m + cLen);
+        // Bottom-Left
+        ctx.moveTo(m, totalH - m - cLen); ctx.lineTo(m, totalH - m); ctx.lineTo(m + cLen, totalH - m);
+        // Bottom-Right
+        ctx.moveTo(totalW - m - cLen, totalH - m); ctx.lineTo(totalW - m, totalH - m); ctx.lineTo(totalW - m, totalH - m - cLen);
+        ctx.stroke();
+      }
+
+      // Desenha o Texto na Posição Escolhida
+      if (text) {
+        ctx.save();
+        ctx.fillStyle = (frameStyle === 'badge' && (textPos === 'bottom' || textPos === 'top')) ? '#ffffff' : textCol;
+        ctx.font = `bold ${fontSize}px 'Segoe UI', Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        if (textPos === 'bottom') {
+          ctx.fillText(text, totalW / 2, totalH - (textSpace / 2) - 8, totalW - 100);
+        } else if (textPos === 'top') {
+          ctx.fillText(text, totalW / 2, (textSpace / 2) + 12, totalW - 100);
+        } else if (textPos === 'left') {
+          ctx.translate((textSpace / 2) + 14, totalH / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.fillText(text, 0, 0, totalH - 100);
+        } else if (textPos === 'right') {
+          ctx.translate(totalW - (textSpace / 2) - 14, totalH / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.fillText(text, 0, 0, totalH - 100);
+        }
+        ctx.restore();
+      }
+    }
+
+    // Listeners gerais
+    document.querySelectorAll('input:not([type="file"]), select').forEach(el => {
+      el.addEventListener('input', renderAll);
+      el.addEventListener('change', renderAll);
     });
 
     // Upload da Logo
-    inputs.logoInput.addEventListener('change', (e) => {
+    document.getElementById('logoInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (event) => {
-        uploadedLogoDataUrl = event.target.result;
+      reader.onload = (ev) => {
+        state.rawLogoDataUrl = ev.target.result;
         document.getElementById('clearLogoBtn').style.display = 'inline-block';
-        renderQRCode();
+        renderAll();
       };
       reader.readAsDataURL(file);
     });
 
-    // Remover Logo
     document.getElementById('clearLogoBtn').addEventListener('click', () => {
-      uploadedLogoDataUrl = "";
-      inputs.logoInput.value = "";
+      state.rawLogoDataUrl = "";
+      document.getElementById('logoInput').value = "";
       document.getElementById('clearLogoBtn').style.display = 'none';
-      renderQRCode();
+      renderAll();
     });
 
-    // Download PNG
+    // Upload de Arte de Fundo Personalizada
+    document.getElementById('bgImageInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          state.bgCustomImage = img;
+          document.getElementById('clearBgImgBtn').style.display = 'inline-block';
+          document.getElementById('bgImgControls').style.display = 'block';
+          renderAll();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearBgImgBtn').addEventListener('click', () => {
+      state.bgCustomImage = null;
+      document.getElementById('bgImageInput').value = "";
+      document.getElementById('clearBgImgBtn').style.display = 'none';
+      document.getElementById('bgImgControls').style.display = 'none';
+      renderAll();
+    });
+
+    // Downloads (PNG e SVG)
     document.getElementById('downloadPngBtn').addEventListener('click', () => {
       const link = document.createElement('a');
-      const fileName = (inputs.title.value.trim() || 'qrcode').toLowerCase().replace(/\s+/g, '-');
-      link.download = `${fileName}.png`;
-      link.href = finalCanvas.toDataURL('image/png');
+      const name = (document.getElementById('qrTitle').value.trim() || 'qrcode').toLowerCase().replace(/\s+/g, '-');
+      link.download = `${name}.png`;
+      link.href = document.getElementById('finalCanvas').toDataURL('image/png');
       link.click();
     });
 
-    // =========================================================================
-    // FUNÇÕES DO FIREBASE (SALVAR, LISTAR, CARREGAR E EXCLUIR)
-    // =========================================================================
+    document.getElementById('downloadSvgBtn').addEventListener('click', () => {
+      const name = (document.getElementById('qrTitle').value.trim() || 'qrcode').toLowerCase().replace(/\s+/g, '-');
+      qrCode.download({ name: `${name}-vetor`, extension: "svg" });
+    });
+
+    // Firebase: Salvar e Listar Histórico
     document.getElementById('saveFirebaseBtn').addEventListener('click', async () => {
       if (!db || firebaseConfig.apiKey === "SUA_API_KEY") {
-        alert("Configure suas chaves do Firebase no código antes de salvar!");
+        alert("Cole suas chaves do Firebase no código antes de salvar!");
         return;
       }
-
       const btn = document.getElementById('saveFirebaseBtn');
       btn.textContent = "Salvando...";
       btn.disabled = true;
 
       try {
         await addDoc(collection(db, "qrcodes"), {
-          title: inputs.title.value.trim() || "Sem título",
-          data: inputs.data.value.trim(),
-          dotsColor: inputs.dotsColor.value,
-          cornersColor: inputs.cornersColor.value,
-          bgColor: inputs.bgColor.value,
-          dotsType: inputs.dotsType.value,
-          cornersType: inputs.cornersType.value,
-          bottomText: inputs.bottomText.value.trim(),
-          textColor: inputs.textColor.value,
+          title: document.getElementById('qrTitle').value.trim() || "Sem título",
+          data: document.getElementById('qrData').value.trim(),
+          dotsType: state.dotsType,
+          cornersSquareType: state.cornersSquareType,
+          cornersDotType: state.cornersDotType,
+          bgColor: document.getElementById('bgColor').value,
+          transparentBg: document.getElementById('transparentBg').checked,
+          useDotsGradient: document.getElementById('useDotsGradient').checked,
+          dotsColor1: document.getElementById('dotsColor1').value,
+          dotsColor2: document.getElementById('dotsColor2').value,
+          dotsAngle: document.getElementById('dotsAngle').value,
+          eyeBorderColor: document.getElementById('eyeBorderColor').value,
+          eyeCenterColor: document.getElementById('eyeCenterColor').value,
+          cardText: document.getElementById('cardText').value,
+          textPosition: document.getElementById('textPosition').value,
+          textColor: document.getElementById('textColor').value,
+          frameStyle: document.getElementById('frameStyle').value,
+          frameColor: document.getElementById('frameColor').value,
           createdAt: serverTimestamp()
         });
         await loadHistory();
-        alert("QR Code salvo no Firebase com sucesso!");
+        alert("Projeto salvo com sucesso!");
       } catch (err) {
-        console.error(err);
-        alert("Erro ao salvar no Firebase: " + err.message);
+        alert("Erro ao salvar: " + err.message);
       } finally {
-        btn.textContent = "☁ Salvar Configuração no Histórico";
+        btn.textContent = "☁ Salvar Projeto no Histórico";
         btn.disabled = false;
       }
     });
 
     async function loadHistory() {
       const listEl = document.getElementById('historyList');
-      if (!db || firebaseConfig.apiKey === "SUA_API_KEY") {
-        listEl.innerHTML = "<p style='color:#6b7280; font-size:0.85rem;'>Insira sua firebaseConfig no código para ativar o histórico na nuvem.</p>";
-        return;
-      }
+      if (!db || firebaseConfig.apiKey === "SUA_API_KEY") return;
 
       try {
         const q = query(collection(db, "qrcodes"), orderBy("createdAt", "desc"));
-        const snapshot = await getDocs(q);
-
-        if (snapshot.empty) {
-          listEl.innerHTML = "<p style='color:#6b7280; font-size:0.85rem;'>Nenhum QR Code salvo ainda.</p>";
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          listEl.innerHTML = "<p style='color:#64748b; font-size:0.85rem;'>Nenhum projeto salvo ainda.</p>";
           return;
         }
-
         listEl.innerHTML = "";
-        snapshot.forEach((docSnap) => {
+        snap.forEach(docSnap => {
           const item = docSnap.data();
           const card = document.createElement('div');
           card.className = 'history-card';
           card.innerHTML = `
             <div>
-              <span class="badge" style="background:${item.dotsColor}22; color:${item.dotsColor};">● ${item.dotsType}</span>
               <h4>${item.title}</h4>
               <p>${item.data}</p>
             </div>
@@ -473,39 +960,53 @@
               <button class="btn-danger del-btn">Excluir</button>
             </div>
           `;
-
-          // Carregar configuração no editor
           card.querySelector('.load-btn').addEventListener('click', () => {
-            inputs.title.value = item.title || "";
-            inputs.data.value = item.data || "";
-            inputs.dotsColor.value = item.dotsColor || "#000000";
-            inputs.cornersColor.value = item.cornersColor || "#000000";
-            inputs.bgColor.value = item.bgColor || "#ffffff";
-            inputs.dotsType.value = item.dotsType || "rounded";
-            inputs.cornersType.value = item.cornersType || "extra-rounded";
-            inputs.bottomText.value = item.bottomText || "";
-            inputs.textColor.value = item.textColor || "#000000";
-            renderQRCode();
+            document.getElementById('qrTitle').value = item.title || "";
+            document.getElementById('qrData').value = item.data || "";
+            document.getElementById('bgColor').value = item.bgColor || "#ffffff";
+            document.getElementById('transparentBg').checked = !!item.transparentBg;
+            document.getElementById('useDotsGradient').checked = item.useDotsGradient !== false;
+            document.getElementById('dotsColor1').value = item.dotsColor1 || "#722F37";
+            document.getElementById('dotsColor2').value = item.dotsColor2 || "#b8860b";
+            document.getElementById('dotsAngle').value = item.dotsAngle || 45;
+            document.getElementById('eyeBorderColor').value = item.eyeBorderColor || "#722F37";
+            document.getElementById('eyeCenterColor').value = item.eyeCenterColor || "#1e293b";
+            document.getElementById('cardText').value = item.cardText || "";
+            document.getElementById('textPosition').value = item.textPosition || "bottom";
+            document.getElementById('textColor').value = item.textColor || "#722F37";
+            document.getElementById('frameStyle').value = item.frameStyle || "none";
+            document.getElementById('frameColor').value = item.frameColor || "#722F37";
+
+            state.dotsType = item.dotsType || "rounded";
+            state.cornersSquareType = item.cornersSquareType || "extra-rounded";
+            state.cornersDotType = item.cornersDotType || "dot";
+
+            // Atualiza seleção visual das miniaturas
+            ['dotsStyleGrid', 'cornersSquareGrid', 'cornersDotGrid'].forEach((gId, idx) => {
+              const key = ['dotsType', 'cornersSquareType', 'cornersDotType'][idx];
+              document.getElementById(gId).querySelectorAll('.visual-option').forEach(o => {
+                o.classList.toggle('selected', o.dataset.val === state[key]);
+              });
+            });
+
+            renderAll();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
 
-          // Excluir registro
           card.querySelector('.del-btn').addEventListener('click', async () => {
             if (confirm(`Excluir "${item.title}"?`)) {
               await deleteDoc(doc(db, "qrcodes", docSnap.id));
               loadHistory();
             }
           });
-
           listEl.appendChild(card);
         });
-      } catch (err) {
-        listEl.innerHTML = `<p style="color:#b91c1c; font-size:0.85rem;">Erro ao carregar histórico: ${err.message}</p>`;
+      } catch (e) {
+        listEl.innerHTML = `<p style="color:#b91c1c; font-size:0.85rem;">Erro: ${e.message}</p>`;
       }
     }
 
-    // Inicializa tela
-    renderQRCode();
+    renderAll();
     loadHistory();
   </script>
 </body>
